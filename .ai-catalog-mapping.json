@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "agents": {
+    "agents/proactive-agent.yml": {
+      "catalog_id": "gid://gitlab/Ai::Catalog::Item/1003424",
+      "name": "PROACTIVE Code Review",
+      "created_at": "2026-02-18T06:08:10.839Z",
+      "item_consumers": {
+        "group": {
+          "id": "gid://gitlab/Ai::Catalog::ItemConsumer/4230549"
+        },
+        "project": {
+          "id": "gid://gitlab/Ai::Catalog::ItemConsumer/4230550"
+        }
+      },
+      "latest_sync": {
+        "git_tag": "v1.0.0",
+        "catalog_version": "1.0.0",
+        "synced_at": "2026-02-18T06:08:10.839Z",
+        "definition_hash": "4a05ff81bbde73eb"
+      }
+    }
+  },
+  "flows": {}
+}
