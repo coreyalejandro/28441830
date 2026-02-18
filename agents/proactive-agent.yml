@@ -1,7 +1,4 @@
 # agents/proactive-agent.yml
-# PROACTIVE Constitutional Code Review Agent — GitLab Duo Custom Agent
-# Satisfies hackathon base requirement: "minimum one custom public agent"
-
 name: "PROACTIVE Code Review"
 description: >
   Constitutional AI safety agent that reviews merge requests, issues, and code
@@ -72,13 +69,13 @@ system_prompt: |
   4. Intent (I2) — ask user, do not guess
 
 tools:
-  - Read File
-  - Read Files
-  - Run Command
-  - Find Files
-  - List Dir
-  - Grep
-  - Get Commit Diff
-  - Run Tests
-  - Get Pipeline Errors
-  - Ci Linter
+  - read_file
+  - read_files
+  - run_command
+  - find_files
+  - list_dir
+  - grep
+  - get_commit_diff
+  - run_tests
+  - get_pipeline_errors
+  - ci_linter
