@@ -1,0 +1,29 @@
+# .gitlab-ci.yml
+stages:
+  - test
+  - review
+
+# Run pytest on every push
+unit-tests:
+  stage: test
+  image: python:3.11-slim
+  script:
+    - pip install -e ".[dev]"
+    - pytest tests/ -v --cov=proactive --cov-report=term-missing
+  coverage: '/TOTAL.*\s+(\d+%)/'
+
+# PROACTIVE review via GitLab API (posts comment on MR)
+proactive-review:
+  stage: review
+  image: python:3.11-slim
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    ANTHROPIC_API_KEY: $ANTHROPIC_API_KEY
+    PROACTIVE_MODEL_CLAIMS: "claude-haiku-4-5-20251001"
+    PROACTIVE_MODEL_INVARIANTS: "claude-haiku-4-5-20251001"
+    PROACTIVE_MODEL_DRIFT: "claude-haiku-4-5-20251001"
+  script:
+    - pip install -e .
+    - python -m proactive.cli review-api
+  allow_failure: false
