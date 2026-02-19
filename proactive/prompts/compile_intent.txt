@@ -12,7 +12,7 @@ Return a **single JSON object** with the following fields. Do not include any ot
 - **`scope`** (string): The extent of the change. Choose one from:
   `single_file`, `module`, `project`, `local`, or `"unknown"`.
 
-- **`goal`** (string): The high‑level purpose or reason for the change. Summarise in one sentence (max 100 characters). If not inferable, use `"unknown"`.
+- **`goal`** (string): The high-level purpose or reason for the change. Summarise in one sentence (max 100 characters). If not inferable, use `"unknown"`.
 
 - **`constraints`** (array of strings): Any explicit or implicit quality/safety constraints mentioned. Each must be from:
   `security`, `performance`, `backward_compat`, `no_new_deps`, `test_coverage`, `type_safety`.

@@ -5,12 +5,15 @@ First layer of the PROACTIVE pipeline. Uses Claude to parse human intent
 from MR descriptions and issue text, extracting structured intent that
 feeds into the Contract Window.
 
-Falls back to regex when LLM is unavailable.
+Falls back to regex when LLM is unavailable (API key missing). If the API key
+is present but the LLM call fails, an exception is raised – no silent fallback.
+This ensures deterministic behavior: with key present, output always comes
+from the LLM or the system stops.
 
 Output: IntentReceipt with action, target, scope, goal, constraints,
-ambiguities, confidence, and clarification questions.
+ambiguities, and confidence score.
 """
-clarification_questions:
+
 from __future__ import annotations
 
 import json
@@ -31,8 +34,9 @@ __all__ = [
 
 _PROMPTS_DIR = Path(__file__).parent / "prompts"
 
+
 # ---------------------------------------------------------------------------
-# Fallback regex vocabulary (unchanged, but used only when LLM fails)
+# Fallback regex vocabulary (used only when API key missing)
 # ---------------------------------------------------------------------------
 
 _ACTION_PATTERNS: list[tuple[str, str]] = [
@@ -83,8 +87,9 @@ _AMBIGUITY_PATTERNS: list[tuple[str, str]] = [
     (r"\b(asap|soon|quickly|fast)\b", "vague_timeline"),
 ]
 
+
 # ---------------------------------------------------------------------------
-# Dataclasses (updated)
+# Dataclasses
 # ---------------------------------------------------------------------------
 
 @dataclass(frozen=True)
@@ -92,72 +97,64 @@ class ParsedIntent:
     """Structured representation of what the user intends to do."""
 
     action: str
-    target: str                 # free‑form now
+    target: str
     scope: str
-    goal: str                   # new field
+    goal: str
     constraints: List[str] = field(default_factory=list)
     ambiguities: List[str] = field(default_factory=list)
-    reasoning: Optional[str] = None   # optional, from LLM
+    reasoning: Optional[str] = None
 
 
 @dataclass(frozen=True)
 class IntentReceipt:
-    """Output of the COL layer — structured intent with confidence.
-
-    Fed into the Contract Window to render the persistent contract.
-    """
+    """Output of the COL layer — structured intent with confidence."""
 
     raw_text: str
     parsed_intent: ParsedIntent
     confidence: float
     needs_clarification: bool
     clarification_questions: List[str] = field(default_factory=list)
-    llm_used: bool = False
+    llm_used: bool = False          # True if LLM was used, False if regex fallback
 
 
 # ---------------------------------------------------------------------------
-# LLM parsing (updated)
+# LLM parsing (strict: raises on failure)
 # ---------------------------------------------------------------------------
 
-def _parse_intent_llm(text: str) -> Optional[dict[str, Any]]:
-    """Call Claude to extract structured intent. Returns None on failure."""
-    try:
-        import anthropic
+def _parse_intent_llm(text: str) -> dict[str, Any]:
+    """Call Claude to extract structured intent. Raises on failure."""
+    import anthropic
 
-        api_key = os.environ.get("ANTHROPIC_API_KEY", "")
-        if not api_key:
-            return None
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        raise RuntimeError("ANTHROPIC_API_KEY not set")
 
-        prompt_path = _PROMPTS_DIR / "compile_intent.txt"
-        system = prompt_path.read_text(encoding="utf-8")
+    prompt_path = _PROMPTS_DIR / "compile_intent.txt"
+    system = prompt_path.read_text(encoding="utf-8")
 
-        client = anthropic.Anthropic(api_key=api_key)
-        response = client.messages.create(
-            model=os.environ.get("PROACTIVE_MODEL_INTENT", "claude-3-haiku-20240307"),
-            max_tokens=1024,
-            temperature=0.0,
-            system=system,
-            messages=[{"role": "user", "content": text}],
-        )
-        raw = response.content[0].text.strip()
+    client = anthropic.Anthropic(api_key=api_key)
+    response = client.messages.create(
+        model=os.environ.get("PROACTIVE_MODEL_INTENT", "claude-3-haiku-20240307"),
+        max_tokens=1024,
+        temperature=0.0,
+        system=system,
+        messages=[{"role": "user", "content": text}],
+    )
+    raw = response.content[0].text.strip()
 
-        # Strip markdown fences if present
-        if raw.startswith("```"):
-            lines = raw.split("\n")
-            raw = "\n".join(lines[1:-1]).strip()
+    # Strip markdown fences if present
+    if raw.startswith("```"):
+        lines = raw.split("\n")
+        raw = "\n".join(lines[1:-1]).strip()
 
-        result = json.loads(raw)
-        if not isinstance(result, dict):
-            return None
-        return result
-
-    except Exception:
-        logger.warning("COL LLM parse failed, falling back to regex", exc_info=True)
-        return None
+    result = json.loads(raw)
+    if not isinstance(result, dict):
+        raise ValueError("LLM response is not a JSON object")
+    return result
 
 
 # ---------------------------------------------------------------------------
-# Regex fallback (unchanged, but now includes goal heuristic)
+# Regex fallback (used only when API key missing)
 # ---------------------------------------------------------------------------
 
 def _match_first(text: str, patterns: list[tuple[str, str]], default: str) -> str:
@@ -206,34 +203,26 @@ def _parse_intent_regex(text: str) -> dict[str, Any]:
     action = _match_first(text, _ACTION_PATTERNS, "unknown")
     return {
         "action": action,
-        "target": _match_first(text, _TARGET_PATTERNS, "unknown"),  # still uses type labels, but okay for fallback
+        "target": _match_first(text, _TARGET_PATTERNS, "unknown"),
         "scope": _match_first(text, _SCOPE_PATTERNS, "unknown"),
         "goal": _infer_goal_fallback(text, action),
         "constraints": _match_all(text, _CONSTRAINT_PATTERNS),
         "ambiguities": _match_all(text, _AMBIGUITY_PATTERNS),
-        "confidence": None,  # will be computed
     }
 
 
 # ---------------------------------------------------------------------------
-# Confidence + clarification (updated)
+# Confidence + clarification
 # ---------------------------------------------------------------------------
 
-def _compute_confidence(
+def _compute_confidence_fallback(
     action: str,
     target: str,
     scope: str,
     ambiguities: List[str],
     text_length: int,
-    llm_used: bool,
-    model_confidence: Optional[float] = None,
 ) -> float:
-    """Use model confidence if provided, otherwise compute heuristically."""
-    if model_confidence is not None:
-        # Ensure within bounds and round
-        return round(max(0.0, min(1.0, model_confidence)), 2)
-
-    # Heuristic fallback
+    """Heuristic confidence when LLM not used."""
     score = 1.0
     if action == "unknown":
         score -= 0.3
@@ -241,8 +230,6 @@ def _compute_confidence(
         score -= 0.2
     if scope == "unknown":
         score -= 0.1
-    if not llm_used:
-        score -= 0.1  # regex is less reliable
     score -= len(ambiguities) * 0.05
     if text_length < 20:
         score -= 0.2
@@ -287,13 +274,14 @@ def _build_clarification_questions(
 
 
 # ---------------------------------------------------------------------------
-# Public API (updated)
+# Public API
 # ---------------------------------------------------------------------------
 
 def compile_intent(text: str) -> IntentReceipt:
     """Parse human intent from MR or issue text using Claude.
 
-    Falls back to regex if LLM is unavailable.
+    If ANTHROPIC_API_KEY is set, uses Claude and raises an exception on failure.
+    If the key is not set, falls back to regex-based parsing.
 
     Args:
         text: Raw text from an MR title + description, or issue body.
@@ -303,35 +291,41 @@ def compile_intent(text: str) -> IntentReceipt:
     """
     text = text.strip()
 
-    llm_result = _parse_intent_llm(text)
-    llm_used = llm_result is not None
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    using_llm = bool(api_key)
 
-    if llm_used:
-        parsed_data = llm_result
-        # Extract new fields with defaults
+    if using_llm:
+        # Strict mode: LLM must succeed or raise
+        parsed_data = _parse_intent_llm(text)
+        # Extract fields with defaults
+        action = str(parsed_data.get("action", "unknown"))
+        target = str(parsed_data.get("target", "unknown"))
+        scope = str(parsed_data.get("scope", "unknown"))
         goal = str(parsed_data.get("goal", "unknown"))
-        reasoning = parsed_data.get("reasoning")  # optional
-        model_confidence = parsed_data.get("confidence")
-        if model_confidence is not None:
+        constraints = [str(c) for c in parsed_data.get("constraints", [])]
+        ambiguities = [str(a) for a in parsed_data.get("ambiguities", [])]
+        reasoning = parsed_data.get("reasoning")
+        # Use model's confidence if provided, else compute a fallback
+        model_conf = parsed_data.get("confidence")
+        if model_conf is not None:
             try:
-                model_confidence = float(model_confidence)
+                confidence = round(max(0.0, min(1.0, float(model_conf))), 2)
             except (TypeError, ValueError):
-                model_confidence = None
+                confidence = _compute_confidence_fallback(action, target, scope, ambiguities, len(text))
+        else:
+            confidence = _compute_confidence_fallback(action, target, scope, ambiguities, len(text))
     else:
+        # Fallback to regex
         parsed_data = _parse_intent_regex(text)
-        goal = parsed_data.get("goal", "unknown")
+        action = parsed_data["action"]
+        target = parsed_data["target"]
+        scope = parsed_data["scope"]
+        goal = parsed_data["goal"]
+        constraints = parsed_data["constraints"]
+        ambiguities = parsed_data["ambiguities"]
         reasoning = None
-        model_confidence = None
+        confidence = _compute_confidence_fallback(action, target, scope, ambiguities, len(text))
 
-    action = str(parsed_data.get("action", "unknown"))
-    target = str(parsed_data.get("target", "unknown"))
-    scope = str(parsed_data.get("scope", "unknown"))
-    constraints = [str(c) for c in parsed_data.get("constraints", [])]
-    ambiguities = [str(a) for a in parsed_data.get("ambiguities", [])]
-
-    confidence = _compute_confidence(
-        action, target, scope, ambiguities, len(text), llm_used, model_confidence
-    )
     questions = _build_clarification_questions(action, target, scope, ambiguities)
     needs_clarification = bool(questions) or confidence < 0.5
 

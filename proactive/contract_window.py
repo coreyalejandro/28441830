@@ -15,7 +15,7 @@ Output: ContractWindowState with status CONFIRMED or PENDING.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List
+from typing import List, Optional
 
 from proactive.col import IntentReceipt
 
@@ -139,9 +139,10 @@ def _assess_risk(
             elif risk_level == "MEDIUM" and base_risk != "HIGH":
                 base_risk = "MEDIUM"
 
-    # Low confidence can elevate risk Extreme
-        if base_risk != "HIGH":
-            base_risk = "MEDIUM"
+    # Low confidence can elevate risk
+    if confidence < 0.6 and base_risk != "HIGH":
+        base_risk = "MEDIUM"
+        factors.append(f"Low confidence ({confidence:.2f}) elevates risk")
 
     # If no factors were added, note that
     if not factors:
@@ -180,7 +181,7 @@ def _machine_intent_summary(intent_receipt: IntentReceipt) -> str:
         f"action {p.action}",
         f"target {p.target}",
         f"scope {p.scope}",
-        f"goal: {p.goal}",  # <-- added goal here
+        f"goal: {p.goal}",
     ]
     if p.constraints:
         parts.append(f"constraints {', '.join(p.constraints)}")
@@ -237,11 +238,13 @@ def create_contract_state(intent_receipt: IntentReceipt) -> ContractWindowState:
         status=status,
     )
 
+
 def render_contract(state: ContractWindowState, receipt: Optional[IntentReceipt] = None) -> str:
     """Render the contract as a human-readable string for display or logging.
 
     Args:
         state: A ContractWindowState from create_contract_state().
+        receipt: Optional IntentReceipt to show LLM status.
 
     Returns:
         Formatted contract string.
@@ -251,6 +254,12 @@ def render_contract(state: ContractWindowState, receipt: Optional[IntentReceipt]
         ", ".join(state.constraints) if state.constraints else "none"
     )
     factors_block = "\n".join(f"  - {factor}" for factor in state.risk_factors)
+
+    # Determine LLM status if receipt provided
+    if receipt:
+        llm_status = "✅ Active (Claude)" if receipt.llm_used else "⚠️ Fallback (regex)"
+    else:
+        llm_status = "⚠️ Status unknown (no receipt)"
 
     status_label = (
         "CONFIRMED — Ready to proceed"
@@ -263,6 +272,7 @@ def render_contract(state: ContractWindowState, receipt: Optional[IntentReceipt]
         f"  USER INTENT (Human):   {state.user_intent_human[:80]}\n"
         f"  USER INTENT (Machine): {state.user_intent_machine}\n"
         f"  GOAL:                  {state.goal}\n"
+        f"  LLM STATUS:            {llm_status}\n"
         f"  WORKING BUDGET:        {state.working_budget}\n"
         f"  RISK LEVEL:            {state.risk_assessment}\n"
         f"  RISK FACTORS:\n{factors_block}\n"

@@ -17,7 +17,7 @@ If no drift, return `{"has_drift": false, "unrelated": [], "reason": ""}`.
 
 ### Examples
 
-Example with drift
+**Example with no drift**
 Intent:
 {
   "action": "fix",
@@ -27,32 +27,16 @@ Intent:
   "ambiguities": []
 }
 Diff:
--    cursor.execute("SELECT * FROM users WHERE name = '" + username + "'")
-+    cursor.execute("SELECT * FROM users WHERE name = ?", (username,))
-+    logger.info("Login attempt")
+cursor.execute("SELECT * FROM users WHERE name = '" + username + "'")
+
+cursor.execute("SELECT * FROM users WHERE name = ?", (username,))
+
+logger.info("Login attempt")
+
 Output:
+```json
 {
   "has_drift": false,
   "unrelated": [],
   "reason": "Changes are directly related to fixing SQL injection; logging line is minor and does not constitute drift."
 }
-
-Example with drift
-Intent:
-{
-  "action": "refactor",
-  "target": "database connection pool",
-  "goal": "improve connection reuse",
-  "constraints": ["performance"],
-  "ambiguities": []
-}
-Diff:
-+    <div class="footer">Copyright 2026</div>
-Output:
-{
-  "has_drift": true,
-  "unrelated": ["Added footer HTML unrelated to database connection pool refactor"],
-  "reason": "Diff modifies UI template, which is outside the stated intent."
-}
-
-Return **only** the JSON object, no other text.

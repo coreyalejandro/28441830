@@ -173,13 +173,12 @@ def _format_evidence_summary(result: "MRAnalysisResult") -> str:
     """Summarize the evidence used for verification."""
     lines = ["### Evidence Summary\n"]
 
-    # Pipeline / test artifact info (if available)
-    # You can extend MRAnalysisResult with fields like pipeline_url, pipeline_status, etc.
-    if hasattr(result, "pipeline_url") and result.pipeline_url:
+    # Pipeline / test artifact info
+    if result.pipeline_url:
         lines.append(f"- **CI Pipeline:** [{result.pipeline_url}]({result.pipeline_url})")
-    if hasattr(result, "test_artifacts_exist"):
-        status = "✅ Present" if result.test_artifacts_exist else "❌ Not found"
-        lines.append(f"- **Test Artifacts:** {status}")
+    if result.pipeline_status:
+        lines.append(f"- **Pipeline Status:** {result.pipeline_status}")
+    lines.append(f"- **Test Artifacts:** {'✅ Present' if result.test_artifacts_exist else '❌ Not found'}")
 
     # Number of claims and violations
     lines.append(f"- **Claims Analyzed:** {len(result.claims_found)}")
@@ -187,7 +186,7 @@ def _format_evidence_summary(result: "MRAnalysisResult") -> str:
     if result.receipt:
         lines.append(f"- **Intent Confidence:** {int(result.receipt.confidence * 100)}%")
 
-    # Invariant pass/fail (optional)
+    # Invariant failure counts
     inv_counts = {}
     for v in result.violations:
         inv_counts[v.invariant] = inv_counts.get(v.invariant, 0) + 1
@@ -213,7 +212,7 @@ def _format_vt_statement(result: "MRAnalysisResult") -> str:
         exists_items.append(f"Contract window rendered (status: {result.contract.status})")
     if result.drift:
         exists_items.append("Diff compared to intent for drift")
-    if hasattr(result, "pipeline_url") and result.pipeline_url:
+    if result.pipeline_url:
         exists_items.append(f"CI pipeline inspected: {result.pipeline_url}")
 
     # VERIFIED AGAINST list
@@ -223,7 +222,7 @@ def _format_vt_statement(result: "MRAnalysisResult") -> str:
             f"Intent receipt (action={result.receipt.parsed_intent.action}, "
             f"target={result.receipt.parsed_intent.target})"
         )
-    if hasattr(result, "test_artifacts_exist") and result.test_artifacts_exist:
+    if result.test_artifacts_exist:
         verified_items.append("Test artifacts (assumed present)")
 
     # NOT CLAIMED (limitations)

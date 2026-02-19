@@ -30,7 +30,7 @@ If no violations, return an empty array `[]`.
 
 ### Examples
 
-Example with intent context
+**Example with intent context**
 Intent:
 {
   "action": "fix",
@@ -51,7 +51,7 @@ Output:
   }
 ]
 
-Example with I3 violation
+**Example with I3 violation**
 Intent:
 {
   "action": "refactor",

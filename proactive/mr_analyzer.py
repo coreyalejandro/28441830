@@ -18,6 +18,7 @@ from proactive.col import IntentReceipt, compile_intent
 from proactive.contract_window import (
     ContractWindowState,
     create_contract_state,
+    render_contract,
 )
 from proactive.drift_detector import DriftResult, detect_drift
 from proactive.llm_client import LLMClient
@@ -162,7 +163,7 @@ def extract_claims(text: str, source: str = "description") -> List[Claim]:
                     source=source,
                 )
             )
-    # Deduplicate by text (case‑insensitive)
+    # Deduplicate by text (case-insensitive)
     unique = {}
     for c in claims:
         key = c.text.lower().strip()
@@ -193,7 +194,7 @@ def _merge_llm_claims(
     regex_claims: List[Claim],
     llm_claims: Optional[List[Claim]],
 ) -> List[Claim]:
-    """Merge LLM‑detected claims with regex claims, deduplicating by text."""
+    """Merge LLM-detected claims with regex claims, deduplicating by text."""
     if not llm_claims:
         return regex_claims
     existing_texts = {c.text.lower().strip() for c in regex_claims}
@@ -209,7 +210,7 @@ def _merge_llm_violations(
     regex_violations: List[Violation],
     llm_violations: Optional[List[Violation]],
 ) -> List[Violation]:
-    """Merge LLM‑detected violations with regex violations."""
+    """Merge LLM-detected violations with regex violations."""
     if not llm_violations:
         return regex_violations
     # Use rule_id to deduplicate
@@ -416,7 +417,7 @@ def analyze_mr(
         contract=contract,
         drift=drift,
         clarification_questions=questions,
-        pipeline_url=context.pipeline_url,                # added
-        test_artifacts_exist=context.test_artifacts_exist, # added
-        pipeline_status=context.pipeline_status,           # added
+        pipeline_url=context.pipeline_url,
+        test_artifacts_exist=context.test_artifacts_exist,
+        pipeline_status=context.pipeline_status,
     )
