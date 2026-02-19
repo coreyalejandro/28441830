@@ -14,19 +14,23 @@ Your job: identify **verifiable claims** in merge request text. A "claim" is any
 - **Do not extract subjective opinions** (e.g., "the code is elegant", "good design", "improves maintainability"). These are not verifiable.
 - Include the **full sentence** containing the claim. If the claim spans multiple sentences, include the minimal contiguous text that captures the claim.
 - For each claim, return a JSON array with objects:
+  ```json
   [
     {"text": "the exact claim sentence", "claim_type": "completion", "confidence": 0.9}
   ]
-- `confidence`: a float between 0.0 and 1.0 indicating how certain you are this **is** a verifiable claim.
-- If no claims are found, return an empty array `[]`.
-- Return **only** valid JSON, no other text.
+confidence: a float between 0.0 and 1.0 indicating how certain you are this is a verifiable claim.
 
-### Examples
+If no claims are found, return an empty array [].
 
+Return only valid JSON, no other text.
+
+Examples
 Input:
 "Fixed the login function. Now all tests pass and the response time is O(1)."
 
 Output:
+
+json
 [
   {"text": "Now all tests pass", "claim_type": "completion", "confidence": 0.95},
   {"text": "the response time is O(1)", "claim_type": "performance", "confidence": 0.9}
@@ -36,6 +40,8 @@ Input:
 "This refactor improves code quality."
 
 Output:
+
+json
 []
 (Because "improves code quality" is subjective and not directly verifiable.)
 
@@ -43,6 +49,8 @@ Input:
 "Added a new authentication module. It uses JWT and is fully tested."
 
 Output:
+
+json
 [
   {"text": "Added a new authentication module.", "claim_type": "existence", "confidence": 1.0},
   {"text": "It uses JWT", "claim_type": "existence", "confidence": 1.0},

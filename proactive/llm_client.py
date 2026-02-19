@@ -30,7 +30,7 @@ class LLMConfig:
     """Configuration for the Anthropic Claude LLM client."""
 
     api_key: str = ""
-    model: str = "claude-3-haiku-20240307"  # updated to a real model
+    model: str = "claude-3-haiku-20240307"
     max_tokens: int = 1024
     temperature: float = 0.0
 

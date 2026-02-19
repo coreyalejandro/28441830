@@ -28,8 +28,9 @@ __all__ = [
 
 _PROMPTS_DIR = Path(__file__).parent / "prompts"
 
+
 # ---------------------------------------------------------------------------
-# Dataclasses (unchanged)
+# Dataclasses
 # ---------------------------------------------------------------------------
 
 @dataclass
@@ -47,7 +48,7 @@ class Violation:
 
 
 # ---------------------------------------------------------------------------
-# Regex fallback patterns (with I3 and context‑aware variants)
+# Regex fallback patterns
 # ---------------------------------------------------------------------------
 
 # I1 — Evidence-First: untagged absolute claims
@@ -69,9 +70,6 @@ _I2_PATTERNS = [
     r"\bready\s+(?:for\s+)?(?:review|merge|production)\b",
 ]
 
-# I3 — Intent-Reality Alignment: checks if content mentions target/action from intent
-# (regex is limited here; mostly handled by LLM)
-
 # I4 — Traceability: no issue reference
 _I4_PATTERN = re.compile(
     r"(?:fixes?|closes?|resolves?|relates?\s+to|refs?)\s+#\d+",
@@ -92,8 +90,8 @@ _I5_CERTAIN_WORDS = re.compile(
 _I6_PATTERNS = [
     r"except\s*:\s*pass",
     r"except\s+Exception\s*:\s*pass",
-    r"catch\s*\(\s*\)\s*\{\s*\}",
-    r"\.ignore\(\)",
+    r"catch\s*$begin:math:text$\\s\*$end:math:text$\s*\{\s*\}",
+    r"\.ignore$begin:math:text$$end:math:text$",
     r"suppress\(",
     r"# noqa.*error",
     r"# type:\s*ignore",
@@ -253,7 +251,7 @@ def _check_invariants_regex(content: str, file_path: str, intent: Optional[Dict]
 
 
 # ---------------------------------------------------------------------------
-# LLM-based checks (accept structured intent)
+# LLM-based checks (updated to accept structured intent)
 # ---------------------------------------------------------------------------
 
 def _check_invariants_llm(
@@ -328,7 +326,7 @@ def _check_invariants_llm(
 
 
 # ---------------------------------------------------------------------------
-# Public API (now)
+# Public API
 # ---------------------------------------------------------------------------
 
 def check_invariants(
