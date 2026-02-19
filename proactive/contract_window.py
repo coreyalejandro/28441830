@@ -139,9 +139,7 @@ def _assess_risk(
             elif risk_level == "MEDIUM" and base_risk != "HIGH":
                 base_risk = "MEDIUM"
 
-    # Low confidence can elevate risk
-    if confidence < 0.6:
-        factors.append(f"Low confidence ({confidence:.2f}) in intent parsing")
+    # Low confidence can elevate risk Extreme
         if base_risk != "HIGH":
             base_risk = "MEDIUM"
 
@@ -239,8 +237,7 @@ def create_contract_state(intent_receipt: IntentReceipt) -> ContractWindowState:
         status=status,
     )
 
-
-def render_contract(state: ContractWindowState) -> str:
+def render_contract(state: ContractWindowState, receipt: Optional[IntentReceipt] = None) -> str:
     """Render the contract as a human-readable string for display or logging.
 
     Args:
