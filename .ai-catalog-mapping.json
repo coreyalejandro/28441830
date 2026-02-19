@@ -14,10 +14,10 @@
         }
       },
       "latest_sync": {
-        "git_tag": "v1.0.0",
-        "catalog_version": "1.0.0",
-        "synced_at": "2026-02-18T06:08:10.839Z",
-        "definition_hash": "4a05ff81bbde73eb"
+        "git_tag": "v3.0.0",
+        "catalog_version": "1.0.1",
+        "synced_at": "2026-02-19T05:04:01.815Z",
+        "definition_hash": "02fd0968664e5b76"
       }
     }
   },
