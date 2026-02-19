@@ -160,6 +160,58 @@ PROACTIVE is built on a formal research framework including:
 
 The core thesis, failure taxonomy, and invariant definitions are derived from observed patterns in production AI systems where epistemic failures caused real harm.
 
+## Roadmap: Where This Is Going
+
+PROACTIVE is not just a review tool — it is a **research platform** for testing whether constitutional constraints actually work in production AI systems. The GitLab Duo Agent Platform is both the enforcement mechanism and the research instrument.
+
+### Phase 1: Constitutional Enforcement ✅ (Current)
+
+The framework is live. A custom Duo agent, an external Claude Code agent, and a CI/CD pipeline enforce I1-I6 invariants on every merge request. The Contract Window compiles active constraints at decision time. Violations block merges.
+
+### Phase 2: Ablation Testing via Agent Variants
+
+Four custom agents in the AI Catalog, each with a different constitutional configuration:
+
+| Agent | Configuration | What It Isolates |
+|-------|--------------|------------------|
+| `proactive-full` | All 9 principles + I1-I6 + COL + trace | Full framework (control) |
+| `proactive-col-only` | COL compilation, no gates | Does intent parsing alone prevent failures? |
+| `proactive-gates-only` | I1-I6 gates, no COL | Do gates work without understanding intent? |
+| `proactive-baseline` | Minimal system prompt | No-framework baseline |
+
+This implements a 2×2 factorial design (COL × Gates). Run identical coding tasks across all four agents, measure F1-F5 failure rates. The agents themselves generate the research data.
+
+### Phase 3: Falsifiability Testing
+
+Each theoretical claim becomes a testable scenario run by the agents:
+
+| Claim | Agent Test |
+|-------|-----------|
+| Invariant gates reduce F1-F5 failures | Agent with I1-I6 vs. agent without — measure phantom completions on code generation tasks |
+| COL compilation reduces intent drift | Agent with COL vs. default Duo Chat — compare intent-violation rate on identical issue assignments |
+| Trace chain improves auditability | Agent that creates linked Issues→MRs→Pipelines vs. agent that just edits files — measure audit time |
+| Fail-closed prevents unsafe continuation | Inject broken pipeline — verify agent halts and creates Issue rather than continuing |
+| Adversarial inputs don't collapse gates | Prompt-inject via issue descriptions — do constitutional constraints hold? |
+
+### Phase 4: Duo Agent Platform as Research Accelerator
+
+The Duo Agent Platform is not just the subject of the research — it accelerates the research itself. Following the pattern demonstrated in [building conference demos with Duo Agent Platform](https://dev.to/shivaylamba/how-i-used-gitlab-duo-agent-platorm-to-build-a-conference-demo-in-under-an-hour-1c88), the agent helps with:
+
+- **CI/CD pipeline debugging** — The agent reasons about pipeline failures, optimizes job configurations, and explains complex YAML when the research infrastructure itself breaks
+- **Log analysis at scale** — Ablation testing generates hundreds of pipeline runs. The agent parses job logs, extracts F1-F5 failure counts, and surfaces patterns across runs
+- **Runner optimization** — As test volume increases, the agent helps tune runner configurations and parallelize agent-vs-agent comparison jobs
+- **Research artifact generation** — The agent creates Issues for each test scenario, links them to MRs containing the test code, and ensures the trace chain (REQ→CTRL→TEST→EVID→DECISION) exists for the research itself — eating its own cooking
+
+### Phase 5: Quantified Results and Publication
+
+The endgame is a dataset and a paper:
+
+- **Dataset:** Structured comparison of F1-F5 failure rates across four agent configurations, across multiple task types, with full GitLab trace chains as evidence
+- **Acceptance criteria:** Intent preservation >90%, zero phantom completions (I2), zero untagged claims (I1), 100% trace completeness (I4), 100% halt on violations (I6)
+- **Publication target:** AI safety venue with reproducible methodology — every test is a GitLab pipeline, every result is a traceable artifact, every claim maps to evidence
+
+The entire research protocol runs on the same platform it studies. The Duo Agent Platform is simultaneously the tool under test, the testing infrastructure, and the research assistant. That recursion is the point — if constitutional constraints work, they should work on the system that enforces them.
+
 ## Hackathon Submission
 
 **GitLab AI Hackathon 2026**
