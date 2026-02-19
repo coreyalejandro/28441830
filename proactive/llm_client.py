@@ -30,7 +30,7 @@ class LLMConfig:
     """Configuration for the Anthropic Claude LLM client."""
 
     api_key: str = ""
-    model: str = "claude-sonnet-4-6"
+    model: str = "claude-3-haiku-20240307"  # updated to a real model
     max_tokens: int = 1024
     temperature: float = 0.0
 
@@ -148,24 +148,30 @@ class LLMClient:
         self,
         content: str,
         file_path: str,
-        context: str = "",
+        intent: Optional[dict] = None,
     ) -> Optional[list[dict[str, Any]]]:
         """Check I1-I6 invariants at semantic level.
 
+        Args:
+            content: The text to check.
+            file_path: Label for the source.
+            intent: Structured intent dict from COL (action, target, scope, etc.)
+
         Returns a list of violation dicts, or None if LLM is unavailable.
-        Each dict has: {invariant, severity, message, location}.
+        Each dict has: {invariant, severity, message, line, suggested_fix, evidence}.
         """
         if not self.enabled:
             return None
         try:
             prompt = _load_prompt("check_invariants.txt")
-            user_msg = (
-                f"File: {file_path}\n"
-                f"Context: {context}\n\n"
-                f"Content to check:\n{content}"
-            )
+            user_payload = {
+                "intent": intent if intent else {},
+                "content": content,
+                "file_path": file_path,
+            }
+            user_json = json.dumps(user_payload, indent=2)
             model = os.environ.get("PROACTIVE_MODEL_INVARIANTS", "")
-            raw = self._call(prompt, user_msg, model_override=model)
+            raw = self._call(prompt, user_json, model_override=model)
             if raw is None:
                 return None
             result = _parse_json_response(raw)
@@ -176,26 +182,29 @@ class LLMClient:
                     "invariant": str(item.get("invariant", "")),
                     "severity": str(item.get("severity", "WARNING")),
                     "message": str(item.get("message", "")),
-                    "location": {
-                        "file": file_path,
-                        "line": int(item.get("line", 1)),
-                    },
+                    "line": int(item.get("line", 1)),
+                    "suggested_fix": str(item.get("suggested_fix", "")),
+                    "evidence": item.get("evidence", {}),
                 }
                 for item in result
                 if isinstance(item, dict) and item.get("invariant")
             ]
         except Exception:
-            logger.warning(
-                "check_invariants_semantic failed", exc_info=True,
-            )
+            logger.warning("check_invariants_semantic failed", exc_info=True)
             return None
 
     def assess_drift_semantic(
         self,
         intent_description: str,
         diff: str,
+        intent: Optional[dict] = None,
     ) -> Optional[dict[str, Any]]:
         """Assess whether a diff drifts from the stated intent.
+
+        Args:
+            intent_description: Original text description of intent (for context).
+            diff: Unified diff of changes.
+            intent: Structured intent dict from COL (action, target, scope, etc.)
 
         Returns {has_drift, unrelated, reason}, or None if unavailable.
         """
@@ -203,12 +212,13 @@ class LLMClient:
             return None
         try:
             prompt = _load_prompt("assess_drift.txt")
-            user_msg = (
-                f"Intent:\n{intent_description}\n\n"
-                f"Diff:\n{diff}"
-            )
+            user_payload = {
+                "intent": intent if intent else {},
+                "diff": diff,
+            }
+            user_json = json.dumps(user_payload, indent=2)
             model = os.environ.get("PROACTIVE_MODEL_DRIFT", "")
-            raw = self._call(prompt, user_msg, model_override=model)
+            raw = self._call(prompt, user_json, model_override=model)
             if raw is None:
                 return None
             result = _parse_json_response(raw)
