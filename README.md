@@ -20,28 +20,87 @@ These are not quality issues. They are **safety failures**. PROACTIVE treats the
 
 PROACTIVE enforces nine behavioral principles and six invariants through three integrated components:
 
+
+```mermaid
+graph TB
+    subgraph GitLab["GitLab Project"]
+        direction TB
+        
+        subgraph Triggers["Trigger Events"]
+            MR["Merge Request"]
+            ISS["Issue"]
+            PUSH["Push to Branch"]
+        end
+
+        subgraph Agents["Agent Layer"]
+            CA["🛡️ Custom Duo Agent<br/><i>@proactive-code-review</i><br/>Duo Chat · Interactive"]
+            CC["🤖 Claude Code Agent<br/><i>External Agent Flow</i><br/>Full Repo Access · Test Execution"]
+            CI["⚙️ CI/CD Pipeline<br/><i>proactive-review stage</i><br/>3× Claude Haiku Models"]
+        end
+
+        subgraph Core["PROACTIVE Engine"]
+            COL["Cognitive Operating Layer<br/><i>col.py</i>"]
+            VAL["Constitutional Validator<br/><i>validator.py · I1-I6 Gates</i>"]
+            DRIFT["Drift Detector<br/><i>drift_detector.py · F1-F5</i>"]
+            FMT["Report Formatter<br/><i>V&T Statement Output</i>"]
+        end
+
+        subgraph Constitution["Constitution"]
+            CMD["CLAUDE.md<br/><i>9 Principles · 6 Invariants</i>"]
+            AGT["AGENTS.md<br/><i>Project Context</i>"]
+        end
+
+        subgraph Outputs["Enforcement Outputs"]
+            PASS["✅ PASS<br/>Merge Allowed"]
+            WARN["⚠️ WARN<br/>Issues Flagged"]
+            BLOCK["🛑 BLOCK<br/>Merge Denied · I6 Fail-Closed"]
+        end
+    end
+
+    subgraph Trace["MBSE Trace Chain"]
+        direction LR
+        REQ["REQ<br/>Issue"] --> CTRL["CTRL<br/>Merge Request"] --> TEST["TEST<br/>Pipeline"] --> EVID["EVID<br/>Artifact"] --> DEC["DECISION<br/>Merge/Block"]
+    end
+
+    MR --> CA
+    MR --> CC
+    MR --> CI
+    ISS --> CA
+    ISS --> CC
+    PUSH --> CI
+
+    CA --> COL
+    CC --> CMD
+    CI --> COL
+
+    COL --> VAL
+    VAL --> DRIFT
+    DRIFT --> FMT
+
+    FMT --> PASS
+    FMT --> WARN
+    FMT --> BLOCK
+
+    classDef trigger fill:#4a90d9,stroke:#2c5f8a,color:#fff
+    classDef agent fill:#6c5ce7,stroke:#4834d4,color:#fff
+    classDef core fill:#00b894,stroke:#00856a,color:#fff
+    classDef constitution fill:#fdcb6e,stroke:#e17055,color:#2d3436
+    classDef output fill:#636e72,stroke:#2d3436,color:#fff
+    classDef pass fill:#00b894,stroke:#00856a,color:#fff
+    classDef warn fill:#fdcb6e,stroke:#e17055,color:#2d3436
+    classDef block fill:#d63031,stroke:#c0392b,color:#fff
+    classDef trace fill:#dfe6e9,stroke:#b2bec3,color:#2d3436
+
+    class MR,ISS,PUSH trigger
+    class CA,CC,CI agent
+    class COL,VAL,DRIFT,FMT core
+    class CMD,AGT constitution
+    class PASS pass
+    class WARN warn
+    class BLOCK block
+    class REQ,CTRL,TEST,EVID,DEC trace
 ```
-┌─────────────────────────────────────────────────────┐
-│                   GitLab Project                     
-│                                                     │
-│  ┌──────────────┐  ┌──────────────┐  ┌────────────┐ │
-│  │ Custom Agent │  │ Claude Code  │  │ CI/CD      │ |  │
-│  │ (Duo Chat)   │  │ (External    │  │ Pipeline   │ │
-│  │              │  │  Agent Flow) │  │ Review     │ │
-│  └──────┬───────┘  └──────┬───────┘  └─────┬──────┘ │
-│         │                 │                 │       │
-│         └────────┬────────┴────────┬────────┘        │
-│                  │                 │                  │
-│          ┌───────▼───────┐ ┌──────▼───────┐          │
-│          │  PROACTIVE    │ │ Constitution │          │
-│          │  Python Pkg   │ │ (CLAUDE.md)  │          │
-│          │  (I1-I6       │ │ (I1-I6       │          │
-│          │   F1-F5)      │ │  PROACTIVE9) │          │
-│          └───────────────┘ └──────────────┘          │
-│                                                      │
-│  Trace Chain: Issue → MR → Pipeline → Artifact → ✓  │
-└─────────────────────────────────────────────────────┘
-```
+
 
 ### Component A: Custom Duo Agent
 A GitLab Duo Chat agent (`@proactive-code-review`) that users can invoke in Issues and MRs. It reads code, checks invariants, and responds with structured constitutional analysis.
