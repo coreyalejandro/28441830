@@ -10,7 +10,7 @@ Falls back to regex when LLM is unavailable.
 Output: IntentReceipt with action, target, scope, goal, constraints,
 ambiguities, confidence, and clarification questions.
 """
-
+clarification_questions:
 from __future__ import annotations
 
 import json
@@ -112,6 +112,7 @@ class IntentReceipt:
     confidence: float
     needs_clarification: bool
     clarification_questions: List[str] = field(default_factory=list)
+    llm_used: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -350,4 +351,5 @@ def compile_intent(text: str) -> IntentReceipt:
         confidence=confidence,
         needs_clarification=needs_clarification,
         clarification_questions=questions,
+        llm_used=using_llm,
     )
