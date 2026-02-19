@@ -182,7 +182,9 @@ def _update_contract_status(
         working_budget=contract.working_budget,
         agent_needs=contract.agent_needs,
         risk_assessment=contract.risk_assessment,
+        risk_factors=contract.risk_factors,
         constraints=contract.constraints,
+        goal=contract.goal,
         status=new_status,
     )
 
