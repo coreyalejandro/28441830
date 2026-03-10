@@ -79,6 +79,3 @@ tools:
   - run_tests
   - get_pipeline_errors
   - ci_linter
- 
- 
- 
