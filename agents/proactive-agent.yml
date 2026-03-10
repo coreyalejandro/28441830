@@ -79,6 +79,6 @@ tools:
   - run_tests
   - get_pipeline_errors
   - ci_linter
-  - create_file_with_contents
-  - edit_file
-  - delete_file
+ 
+ 
+ 
