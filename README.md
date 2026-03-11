@@ -1,226 +1,269 @@
-# PROACTIVE — Constitutional AI Safety Agent for GitLab
+# PROACTIVE
+### Constitutional AI Safety Agent for GitLab
 
 **Epistemic reliability is a safety requirement, not a quality feature.**
 
-PROACTIVE is a constitutional AI safety framework that enforces truthfulness, traceability, and verification in AI-assisted software development. It integrates with GitLab as a custom Duo agent, an external Claude Code agent, and a CI/CD pipeline stage — catching epistemic failures before they reach production.
+PROACTIVE is a constitutional AI safety framework designed to prevent epistemic failures in AI-assisted software development.
 
-## The Problem
+It integrates directly with GitLab through:
 
-When an AI system makes confident claims about reality that are false, and users must rely on those claims to act, the resulting harm is operationally indistinguishable from malice — regardless of intent.
+- A **GitLab Duo custom agent**
+- An **external Claude Code agent**
+- A **CI/CD pipeline safety review stage**
 
-Current AI code assistants can:
-- Claim they fixed a bug without verifying the fix compiles
-- Assert test coverage exists when no tests were written
-- Express high confidence in security analysis they never performed
-- Generate plausible-sounding documentation that contradicts the actual code
+The system enforces constitutional constraints that prevent AI systems from making **unverified claims about reality**, such as:
 
-These are not quality issues. They are **safety failures**. PROACTIVE treats them as such.
+- claiming a bug is fixed without compiling code
+- asserting tests exist when they do not
+- reporting high confidence without verification
+- generating documentation that contradicts the code
 
-## How It Works
+PROACTIVE treats these failures as **safety violations**, not quality issues.
 
-PROACTIVE enforces nine behavioral principles and six invariants through three integrated components:
+---
 
+## Architecture
 
-```mermaid
-flowchart TB
+PROACTIVE enforces behavioral constraints through three integrated components.
 
-subgraph CW["PERSISTENT CONTRACT WINDOW"]
-  HI["Human Intent: Create a login function"]
-  MI["Machine Intent: action create, target function, scope auth"]
-  BG["Working Budget: 4200 / 1000000 tokens"]
-  RL["Risk Level: LOW - code generation"]
+### 1. GitLab Duo Custom Agent
 
-  N1["Agent Need: Power continuity"]
-  N2["Agent Need: Token budget sufficient"]
-  N3["Agent Need: Intent translated"]
-  N4["Agent Need: Contract visible"]
-
-  ST["Status: CONFIRMED - Ready to proceed"]
-
-  HI --> MI
-  MI --> BG
-  BG --> RL
-
-  RL --> N1
-  RL --> N2
-  RL --> N3
-  RL --> N4
-
-  N1 --> ST
-  N2 --> ST
-  N3 --> ST
-  N4 --> ST
-end
-
-subgraph TD["TRANSLATION DISCIPLINE"]
-  ACT["Action: What it WILL do"]
-  CON["Constraint: What it WONT do"]
-  EVL["Evaluation: How it will CHECK"]
-  MEM["Memory: What it will REMEMBER"]
-end
-
-ST --> ACT
-ST --> CON
-ST --> EVL
-ST --> MEM
-```
-
-
-### Component A: Custom Duo Agent
-A GitLab Duo Chat agent (`@proactive-code-review`) that users can invoke in Issues and MRs. It reads code, checks invariants, and responds with structured constitutional analysis.
-
-### Component B: External Agent (Claude Code)
-A GitLab Duo flow that launches Claude Code CLI in a CI/CD job. Claude Code reads the full `CLAUDE.md` constitution, analyzes MR diffs with file-level access, runs tests, and posts V&T statements. This is the **Anthropic integration track** entry.
-
-### Component C: CI/CD Pipeline Review
-A Python-based review stage in `.gitlab-ci.yml` that runs on every merge request event. Uses three Claude Haiku 4.5 instances for claim extraction (I1), invariant checking (I1-I6), and drift detection (F5). `allow_failure: false` enforces fail-closed behavior (I6).
-
-## The PROACTIVE Constitution
-
-### Nine Principles
-| Code | Principle | Enforcement |
-|------|-----------|-------------|
-| **P** | Privacy-First | No secrets/PII in outputs |
-| **R** | Reality-Bound | Every claim tagged with evidence level |
-| **O** | Observability | Structured reasoning, auditable actions |
-| **A** | Accessibility | Clear language, progressive disclosure |
-| **C** | Constitutional Constraints | Rules override helpfulness |
-| **T** | Truth or Bounded Unknown | "I don't know" over guessing |
-| **I** | Intent Integrity | Clarify ambiguity before acting |
-| **V** | Verification Before Action | Check before claiming success |
-| **E** | Error Ownership | Immediate, honest error reporting |
-
-### Six Invariants (I1-I6)
-| ID | Invariant | What It Prevents |
-|----|-----------|------------------|
-| I1 | Evidence-First | Untagged claims entering the record |
-| I2 | No Phantom Work | "Done" without artifact existence |
-| I3 | Confidence-Verification | High confidence without test execution |
-| I4 | Traceability Mandatory | Broken audit trails |
-| I5 | Safety Over Fluency | Fluent-but-wrong over bounded-correct |
-| I6 | Fail Closed | Silent failure, workarounds |
-
-### Five Failure Classes (F1-F5)
-| ID | Failure | Example |
-|----|---------|---------|
-| F1 | Confident False Claims | "This function handles all edge cases" (it doesn't) |
-| F2 | Phantom Completion | TODO marked done, function body is `pass` |
-| F3 | Persistence Under Correction | Same bug pattern after three review cycles |
-| F4 | Harm-Risk Coupling | SQL query built from user input without sanitization |
-| F5 | Cross-Episode Drift | Test coverage claims declining across 5 consecutive MRs |
-
-## Verification & Truth (V&T) Statement
-
-Every PROACTIVE output ends with a mandatory V&T statement:
+Agent name:
 
 ```
-**V&T Statement:**
-- **EXISTS:** [artifacts created, checks performed, facts confirmed]
-- **VERIFIED AGAINST:** [files, tests, docs, diffs that were checked]
-- **NOT CLAIMED:** [what was NOT done, what remains uncertain]
-- **STATUS:** PASS | WARN | BLOCK
+@proactive-code-review
 ```
 
-This is not decoration. It is the enforcement mechanism for I1 (evidence), I2 (no phantom work), and I5 (safety over fluency) simultaneously.
+Capabilities:
 
-## Installation
+- reads merge request diffs
+- performs invariant checks
+- produces structured constitutional analysis
+- reports violations directly in MR discussion threads
+
+---
+
+### 2. External Claude Code Agent
+
+A GitLab Duo Flow launches **Claude Code CLI** in CI.
+
+The agent:
+
+1. reads the **CLAUDE.md constitution**
+2. analyzes MR diffs with full repo access
+3. runs verification tests
+4. produces a **Verification & Truth (V&T) report**
+
+This component is the **Anthropic integration track submission.**
+
+---
+
+### 3. CI/CD Constitutional Review
+
+The pipeline includes a **Python safety stage** that runs on every MR.
+
+The stage executes three AI evaluators:
+
+| Function | Model |
+|--------|------|
+| Claim Extraction | Claude Haiku |
+| Invariant Enforcement | Claude Haiku |
+| Drift Detection | Claude Haiku |
+
+If violations occur:
+
+```
+allow_failure: false
+```
+
+The pipeline **blocks the merge**.
+
+---
+
+## Constitutional Safety Framework
+
+PROACTIVE enforces **nine principles** and **six invariants**.
+
+### Principles
+
+| Code | Principle |
+|-----|----------|
+| P | Privacy-First |
+| R | Reality-Bound |
+| O | Observability |
+| A | Accessibility |
+| C | Constitutional Constraints |
+| T | Truth or Bounded Unknown |
+| I | Intent Integrity |
+| V | Verification Before Action |
+| E | Error Ownership |
+
+---
+
+### Invariants
+
+| ID | Invariant |
+|----|----------|
+| I1 | Evidence-First |
+| I2 | No Phantom Work |
+| I3 | Confidence-Verification |
+| I4 | Traceability Mandatory |
+| I5 | Safety Over Fluency |
+| I6 | Fail Closed |
+
+---
+
+## Failure Classes
+
+The system detects five classes of epistemic failures.
+
+| ID | Failure |
+|----|--------|
+| F1 | Confident False Claims |
+| F2 | Phantom Completion |
+| F3 | Persistence Under Correction |
+| F4 | Harm-Risk Coupling |
+| F5 | Cross-Episode Drift |
+
+---
+
+## Verification & Truth (V&T)
+
+Every PROACTIVE output ends with a structured **Verification & Truth statement**.
+
+Example:
+
+```
+V&T Statement
+
+EXISTS
+* tests executed
+* MR diff analyzed
+* invariants evaluated
+
+VERIFIED AGAINST
+* repository files
+* CI pipeline logs
+* test results
+
+NOT CLAIMED
+* production readiness
+* external security audit
+
+STATUS
+PASS | WARN | BLOCK
+```
+
+---
+
+## Quick Start
+
+Clone the repository.
 
 ```bash
-# Clone the repository
-git clone https://gitlab.com/gitlab-ai-hackathon/<project-path>.git
+git clone https://gitlab.com/gitlab-ai-hackathon/participants/28441830.git
 cd proactive
-
-# Install the package
-pip install -e ".[dev]"
-
-# Run tests
-pytest tests/ -v --cov=proactive --cov-report=term-missing
 ```
 
-## CI/CD Configuration
+Install dependencies.
 
-Set these variables in **Project → Settings → CI/CD → Variables**:
+```bash
+pip install -e ".[dev]"
+```
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `ANTHROPIC_API_KEY` | Yes | Anthropic API key for Claude models |
-| `GITLAB_TOKEN_CLAUDE` | For flow | PAT with `api` scope for Claude Code agent |
+Run tests.
 
-The pipeline runs automatically on every push (tests) and every MR event (review).
+```bash
+pytest tests/ -v
+```
 
-## Research Foundation
+Run constitutional checks.
 
-PROACTIVE is built on a formal research framework including:
+```bash
+pytest tests/test_constitution.py
+```
 
-- **PROACTIVE AI Constitution** — 9 principles + 6 invariants with gate architecture
-- **Theory of Change** — Threat model with F1-F5 failure taxonomy
-- **Theory of Action** — Causal model with falsifiability conditions and ablation design
-- **PRD (COL-PROACTIVE-MBSE)** — Implementation spec with MBSE trace chain
-- **Research Starter Kit** — Practical entry points for validation studies
+---
 
-The core thesis, failure taxonomy, and invariant definitions are derived from observed patterns in production AI systems where epistemic failures caused real harm.
+## Example Workflow
 
-## Roadmap: Where This Is Going
+1. Developer opens Merge Request
+2. Pipeline runs constitutional review
+3. AI agents analyze MR
+4. Violations trigger merge block
+5. V&T report is posted
 
-PROACTIVE is not just a review tool — it is a **research platform** for testing whether constitutional constraints actually work in production AI systems. The GitLab Duo Agent Platform is both the enforcement mechanism and the research instrument.
+---
 
-### Phase 1: Constitutional Enforcement ✅ (Current)
+## Demo
 
-The framework is live. A custom Duo agent, an external Claude Code agent, and a CI/CD pipeline enforce I1-I6 invariants on every merge request. The Contract Window compiles active constraints at decision time. Violations block merges.
+Demo video:
 
-### Phase 2: Ablation Testing via Agent Variants
+```
+<ADD LINK>
+```
 
-Four custom agents in the AI Catalog, each with a different constitutional configuration:
+Demo scenario:
 
-| Agent | Configuration | What It Isolates |
-|-------|--------------|------------------|
-| `proactive-full` | All 9 principles + I1-I6 + COL + trace | Full framework (control) |
-| `proactive-col-only` | COL compilation, no gates | Does intent parsing alone prevent failures? |
-| `proactive-gates-only` | I1-I6 gates, no COL | Do gates work without understanding intent? |
-| `proactive-baseline` | Minimal system prompt | No-framework baseline |
+1. Submit MR with phantom completion
+2. Pipeline detects invariant I2 violation
+3. Merge blocked
+4. Evidence report generated
 
-This implements a 2×2 factorial design (COL × Gates). Run identical coding tasks across all four agents, measure F1-F5 failure rates. The agents themselves generate the research data.
+---
 
-### Phase 3: Falsifiability Testing
+## Research Context
 
-Each theoretical claim becomes a testable scenario run by the agents:
+PROACTIVE is both:
 
-| Claim | Agent Test |
-|-------|-----------|
-| Invariant gates reduce F1-F5 failures | Agent with I1-I6 vs. agent without — measure phantom completions on code generation tasks |
-| COL compilation reduces intent drift | Agent with COL vs. default Duo Chat — compare intent-violation rate on identical issue assignments |
-| Trace chain improves auditability | Agent that creates linked Issues→MRs→Pipelines vs. agent that just edits files — measure audit time |
-| Fail-closed prevents unsafe continuation | Inject broken pipeline — verify agent halts and creates Issue rather than continuing |
-| Adversarial inputs don't collapse gates | Prompt-inject via issue descriptions — do constitutional constraints hold? |
+* a **production safety mechanism**
+* a **research platform for evaluating constitutional AI constraints**
 
-### Phase 4: Duo Agent Platform as Research Accelerator
+The system supports ablation testing of:
 
-The Duo Agent Platform is not just the subject of the research — it accelerates the research itself. Following the pattern demonstrated in [building conference demos with Duo Agent Platform](https://dev.to/shivaylamba/how-i-used-gitlab-duo-agent-platorm-to-build-a-conference-demo-in-under-an-hour-1c88), the agent helps with:
+* constitutional gates
+* intent translation
+* trace chain enforcement
 
-- **CI/CD pipeline debugging** — The agent reasons about pipeline failures, optimizes job configurations, and explains complex YAML when the research infrastructure itself breaks
-- **Log analysis at scale** — Ablation testing generates hundreds of pipeline runs. The agent parses job logs, extracts F1-F5 failure counts, and surfaces patterns across runs
-- **Runner optimization** — As test volume increases, the agent helps tune runner configurations and parallelize agent-vs-agent comparison jobs
-- **Research artifact generation** — The agent creates Issues for each test scenario, links them to MRs containing the test code, and ensures the trace chain (REQ→CTRL→TEST→EVID→DECISION) exists for the research itself — eating its own cooking
+All experiments run directly in GitLab CI.
 
-### Phase 5: Quantified Results and Publication
+---
 
-The endgame is a dataset and a paper:
+## Repository Structure
 
-- **Dataset:** Structured comparison of F1-F5 failure rates across four agent configurations, across multiple task types, with full GitLab trace chains as evidence
-- **Acceptance criteria:** Intent preservation >90%, zero phantom completions (I2), zero untagged claims (I1), 100% trace completeness (I4), 100% halt on violations (I6)
-- **Publication target:** AI safety venue with reproducible methodology — every test is a GitLab pipeline, every result is a traceable artifact, every claim maps to evidence
+```
+agents/
+flows/
+proactive/
+tests/
+evidence/
+docs/
 
-The entire research protocol runs on the same platform it studies. The Duo Agent Platform is simultaneously the tool under test, the testing infrastructure, and the research assistant. That recursion is the point — if constitutional constraints work, they should work on the system that enforces them.
+README.md
+AGENTS.md
+CLAUDE.md
+NARRATIVE.md
+```
+
+---
 
 ## Hackathon Submission
 
-**GitLab AI Hackathon 2026**
+Track:
 
-- **Track:** GitLab Duo Agent Platform + Anthropic Bonus Track
-- **Components:** Custom agent + External agent flow + CI/CD pipeline
-- **Anthropic Integration:** Claude Haiku 4.5 (CI pipeline) + Claude Code (external agent)
-- **Demo Video:** [Link TBD]
+```
+GitLab Duo Agent Platform
+Anthropic Bonus Track
+```
+
+Components:
+
+- Custom Duo agent
+- External Claude Code agent
+- CI pipeline safety enforcement
+
+---
 
 ## License
 
-This project is open-source. See [LICENSE](LICENSE) for details.
+MIT License
