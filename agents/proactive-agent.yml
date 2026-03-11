@@ -1,4 +1,5 @@
 # agents/proactive-agent.yml
+# v4.0.0 - PROACTIVE Constitutional AI Safety Agent
 name: "PROACTIVE Code Review"
 description: >
   Constitutional AI safety agent that reviews merge requests, issues, and code
