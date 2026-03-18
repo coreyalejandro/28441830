@@ -4,7 +4,7 @@ This repo is already set up with **GitLab** as `origin`.
 
 ## 1. Create a GitHub repo (if you don't have one)
 
-- Go to https://github.com/new
+- Go to [GitHub's new repository page](https://github.com/new)
 - Create a new repository (e.g. `28441830` or `proactive`). Do **not** add a README, .gitignore, or license so the repo is empty.
 - Copy the repo URL, e.g. `https://github.com/YOUR_USERNAME/REPO_NAME.git`
 
@@ -52,7 +52,7 @@ git push github main
 
 ## Remotes summary
 
-| Remote   | URL (current) |
-|----------|----------------|
-| `origin` | GitLab: `https://gitlab.com/gitlab-ai-hackathon/participants/28441830.git` |
-| `github` | Add with step 2 above |
+|Remote|URL (current)|
+|------|-------------|
+|`origin`|GitLab: `https://gitlab.com/gitlab-ai-hackathon/participants/28441830.git`|
+|`github`|Add with step 2 above|
