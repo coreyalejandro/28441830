@@ -12,59 +12,73 @@ It catches five classes of epistemic failure (F1-F5) in merge requests, issues, 
 
 ```
 proactive/                    # Python package — core analysis engine
-├── prompts/
-│   ├── assess_drift.txt      # F5: cross-episode drift detection prompt
-│   ├── check_invariants.txt  # I1-I6 invariant gate checking prompt
-│   └── extract_claims.txt    # I1: claim extraction and evidence tagging prompt
-├── cli.py                    # CLI entry point (python -m proactive.cli review-api)
+├── prompts/                  # LLM prompts for claim extraction, invariants, drift
+├── cli.py                    # CLI entry point
 ├── col.py                    # Cognitive Operating Layer — intent compilation
 ├── contract_window.py        # Constitutional constraint window manager
 ├── drift_detector.py         # F5 cross-episode recurrence detector
-├── gitlab_client.py          # GitLab API integration (MR comments, issues)
-├── llm_client.py             # Anthropic API client (Claude Haiku 4.5)
+├── gitlab_client.py          # GitLab API integration
+├── llm_client.py             # Anthropic API client
 ├── mr_analyzer.py            # MR analysis pipeline orchestrator
 ├── report_formatter.py       # V&T statement output formatting
-└── validator.py              # Constitutional validator (I1-I6 gate enforcement)
+├── severity_scorer.py        # Severity scoring for MR triage (NEW)
+├── label_assigner.py         # GitLab label management for triage (NEW)
+└── validator.py              # Constitutional validator (I1-I6)
 
-agents/
-└── proactive-agent.yml       # Custom Duo Chat agent definition
+.gitlab/duo/agents/
+└── proactive-agent.yml       # Agent registration for AI Catalog
 
 .gitlab/duo/flows/
-└── claude.yaml               # External agent flow (Claude Code)
+├── claude.yaml               # External agent flow (Claude Code)
+└── proactive-triage.yml      # Automated MR triage flow (NEW)
 
-CLAUDE.md                     # Constitution for Claude Code agent
-AGENTS.md                     # This file — project context for all agents
-.gitlab-ci.yml                # CI/CD pipeline (test + review stages)
-.ai-catalog-mapping.json      # AI Catalog wiring
+research/                     # Ablation testing framework (NEW)
+├── ablation_config.py        # 4 variant configurations
+├── ablation_runner.py        # Variant execution engine
+├── ablation_evaluator.py     # Metrics calculation
+├── ablation_report.py        # Markdown report generation
+├── run_ablation.py           # CLI entry point
+└── test_data.py              # 120 synthetic test cases
+
+tests/                        # Test suite (110+ tests, 12 files)
+docs/                         # Documentation (agent, flow, research)
 ```
 
 ## Key Concepts
 
 **Six Invariants (I1-I6):** Hard behavioral rules that must never be violated.
-See CLAUDE.md for full definitions.
 
-**Failure Classes (F1-F5):** Categories of epistemic failure the system detects:
-- F1: Confident false claims
-- F2: Phantom completion (claiming work exists when it doesn't)
-- F3: Persistence under correction
-- F4: Harm-risk coupling (security-sensitive code without guards)
-- F5: Cross-episode drift (systemic patterns across MRs)
+**Failure Classes (F1-F5):** Categories of epistemic failure the system detects.
 
-**V&T Statement:** Verification & Truth — a mandatory output section on every
-agent response. Four categories: EXISTS, VERIFIED AGAINST, NOT CLAIMED, STATUS.
+**V&T Statement:** Verification & Truth — mandatory output on every agent response.
 
-**Trace Chain:** Every decision maps to: REQ (Issue) → CTRL (MR) → TEST (Pipeline) → EVID (Artifact) → DECISION (Merge).
+**Severity Scoring:** Weighted scoring of violations for automated triage:
+- I6 violations → safety-critical (score 10, BLOCK)
+- I2 violations → phantom-work (score 7, BLOCK)
+- I1/I3/I4/I5 → epistemic-risk (score 5-8, WARN)
+- No violations → proactive-pass (score 0, ALLOW)
 
-## How the Pipeline Works
+## Agents and Flows
 
-1. Developer pushes code → CI triggers `unit-tests` stage
-2. On MR events → CI triggers `proactive-review` stage
-3. Review stage calls three Claude Haiku models:
-   - Claims extraction (I1)
-   - Invariant checking (I1-I6)
-   - Drift detection (F5)
-4. Results posted as MR comment with V&T statement
-5. `allow_failure: false` means violations block the merge (I6)
+### PROACTIVE Code Review Agent
+- **Location:** `.gitlab/duo/agents/proactive-agent.yml`
+- **Invocation:** `@proactive review this MR for epistemic safety`
+- **Capabilities:** I1-I6 checking, F1-F5 detection, V&T statements
+
+### PROACTIVE MR Triage Flow
+- **Location:** `.gitlab/duo/flows/proactive-triage.yml`
+- **Trigger:** Automatic on MR events
+- **Capabilities:** Severity scoring, label assignment, comment posting, merge blocking
+
+### Claude Code External Agent
+- **Location:** `.gitlab/duo/flows/claude.yaml`
+- **Trigger:** Mention, assign, assign_reviewer
+
+## Research: Ablation Study
+
+4 variants compared: full, lite, strict, baseline.
+Run: `python -m research.run_ablation`
+See `docs/research-methodology.md` for methodology.
 
 ## Testing
 
@@ -78,6 +92,6 @@ pytest tests/ -v --cov=proactive --cov-report=term-missing
 | Variable | Purpose |
 |----------|---------|
 | `ANTHROPIC_API_KEY` | API key for Claude models |
-| `PROACTIVE_MODEL_CLAIMS` | Model for claim extraction (default: claude-haiku-4-5-20251001) |
-| `PROACTIVE_MODEL_INVARIANTS` | Model for invariant checking |
-| `PROACTIVE_MODEL_DRIFT` | Model for drift detection |
+| `GITLAB_TOKEN` | GitLab API token for label assignment |
+| `CI_PROJECT_ID` | Project ID (auto-set in CI) |
+| `CI_MERGE_REQUEST_IID` | MR IID (auto-set in CI) |
