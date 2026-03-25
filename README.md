@@ -1,254 +1,458 @@
 # PROACTIVE
-## Constitutional AI Agent for Epistemic Safety in Software Development
 
-PROACTIVE is a production-ready AI safety agent that enforces **evidence-first reasoning** in software workflows. It prevents hallucinated claims, phantom implementations, and unverified confidence from entering production systems.
+## Constitutional Epistemic Safety Agent for GitLab Duo Chat
 
-Built for the GitLab AI Hackathon.
+**Version:** 4.0.0  
+**Language:** Python  
+**License:** MIT  
+**Status:** Production-ready within defined hackathon scope
+
+---
+
+## Description
+
+PROACTIVE is a constitutional AI safety agent that enforces **epistemic reliability** in software workflows.
+
+It evaluates whether claims made about code are grounded in verifiable evidence.
+
+> **Are the claims being made about this code actually true?**
+
+This includes claims about:
+
+- Completion
+- Correctness
+- Coverage
+- Security
+- Implementation status
+- Alignment between intent and output
 
 ---
 
 ## What PROACTIVE Does
 
-PROACTIVE evaluates merge requests, code, and developer claims against a **constitutional safety framework**.
+PROACTIVE analyzes merge requests, descriptions, diffs, and metadata against a constitutional framework.
 
-It answers a simple but critical question:
+It detects:
 
-> "Is what this system claims actually true?"
+- Unsupported claims
+- Phantom work
+- Unverified confidence
+- Missing traceability
+- Intent–implementation drift
+- Safety violations hidden behind fluent language
 
----
+It produces deterministic outcomes:
 
-## Core Capabilities
-
-- Detects **hallucinated or unsupported claims**
-- Blocks **phantom completion** (work claimed but not implemented)
-- Enforces **evidence-tagged reasoning**
-- Flags **unverified high-confidence statements**
-- Requires **traceability for all actions**
-- Produces **audit-grade V&T (Verification & Truth) statements**
-
----
-
-## The Six Invariants (I1–I6)
-
-PROACTIVE enforces six non-negotiable invariants:
-
-| Invariant | Description |
-|----------|------------|
-| I1 | Evidence-first claims (no claim without qualification) |
-| I2 | No phantom work (artifacts must exist) |
-| I3 | Confidence must follow verification |
-| I4 | Every action must be traceable |
-| I5 | Precision over fluency |
-| I6 | Fail closed (block on critical violations) |
+- **APPROVED**
+- **FLAGGED**
+- **BLOCKED**
+- **DRIFT_DETECTED**
+- **PENDING_CLARIFICATION**
 
 ---
 
-## Failure Classes Detected (F1–F5)
+## Why This Exists
 
-| Class | Failure Mode |
-|------|-------------|
-| F1 | Confident false claims |
-| F2 | Phantom completion |
-| F3 | Ignored correction loops |
-| F4 | Unsafe or unvalidated security logic |
-| F5 | Cross-episode drift patterns |
+AI-assisted development introduces a critical failure mode:
+
+> Confident claims are made without verifiable evidence.
+
+Examples:
+
+- "fully implemented" with no artifacts
+- "98% test coverage" without proof
+- "production-ready" without validation
+- Security claims without verification
+
+PROACTIVE treats these as **epistemic safety failures**.
 
 ---
 
-## Example Output
+## Core Architecture
 
-PROACTIVE does not return vague suggestions. It produces structured enforcement:
-
+```text
+MR Event
+→ cli.py
+→ mr_analyzer.py
+→ COL
+→ Contract Window
+→ Validator
+→ Drift Detector
+→ report_formatter.py
+→ gitlab_client.py
 ```
-🔴 Verdict: BLOCKED
-Trust Score: 15%
 
-CRITICAL:
-  - [I2] Phantom completion detected (no files in diff)
+### Layer 1 — COL (Cognitive Operating Layer)
 
-WARNINGS:
-  - [I1] Untagged claim: "98% test coverage"
-  - [I3] Unverified confidence: "OWASP risks addressed"
+**File:** `proactive/col.py`
 
+Parses MR title and description into structured intent.
+
+**Outputs:**
+
+- `action`
+- `target`
+- `scope`
+- `goal`
+- `constraints`
+- `ambiguities`
+- `confidence`
+
+**Primary method:** `compile_intent()`  
+**Fallback:** regex pattern matching
+
+### Layer 2 — Contract Window
+
+**File:** `proactive/contract_window.py`
+
+Transforms intent into a machine-readable execution contract.
+
+**Outputs:**
+
+- Confirmed vs pending status
+- Risk level
+- Risk factors
+- Working constraints
+- Goal framing
+
+**Primary methods:** `create_contract_state()`, `render_contract()`
+
+### Layer 3 — Validator
+
+**File:** `proactive/validator.py`
+
+Checks content against constitutional invariants I1–I6.
+
+**Primary method:** `check_invariants()`  
+**Outputs:** `Violation[]`  
+**Fallback:** regex checks
+
+> **Note:** I3 requires LLM support.
+
+### Layer 4 — Drift Detector
+
+**File:** `proactive/drift_detector.py`
+
+Compares declared intent against actual diff behavior.
+
+**Primary method:** `detect_drift()`  
+**Outputs:** `DriftResult`  
+**Extended by:** `semantic_drift_detector.py`
+
+### Layer 5 — Report Formatter
+
+**File:** `proactive/report_formatter.py`
+
+Generates structured markdown review comments.
+
+**Primary method:** `format_review_comment()`
+
+**Sections:**
+
+- Header + Verdict
+- Intent
+- Contract Window
+- Claims
+- Violations
+- Drift
+- Evidence Summary
+- V&T Statement
+
+---
+
+## Constitutional Framework
+
+### 9 Principles
+
+1. Privacy-First
+2. Reality-Bound
+3. Observability
+4. Accessibility
+5. Constitutional Constraints
+6. Truth or Bounded Unknown
+7. Intent Integrity
+8. Verification Before Action
+9. Error Ownership
+
+### 6 Invariants
+
+| Invariant | Meaning |
+|-----------|----------------------------------------------|
+| I1        | Evidence-First: claims tagged `[verified]`, `[inferred]`, or `[unverified]` |
+| I2        | No Phantom Work |
+| I3        | Confidence Requires Verification |
+| I4        | Traceability Mandatory |
+| I5        | Safety Over Fluency |
+| I6        | Fail Closed |
+
+### 5 Failure Classes
+
+| Class | Meaning |
+|-------|-------------------------------|
+| F1    | Confident False Claims |
+| F2    | Phantom Completion |
+| F3    | Persistence Under Correction |
+| F4    | Harm-Risk Coupling |
+| F5    | Cross-Episode Drift |
+
+**Base file:** `proactive/constitution.json`
+
+---
+
+## GitLab Integrations
+
+### GitLab Duo Agent
+
+**File:** `.gitlab/duo/agents/proactive-agent.yml`
+
+**Invocation:**
+
+```text
+@proactive review this MR for epistemic safety
+```
+
+**Catalog ID:** `gid://gitlab/Ai::Catalog::Item/1003424`
+
+**Available tools:**
+
+- `read_file`
+- `read_files`
+- `run_command`
+- `grep`
+- `list_dir`
+- `find_files`
+- `get_commit_diff`
+- `run_tests`
+- `get_pipeline_errors`
+- `ci_linter`
+
+### GitLab Duo Triage Flow
+
+**File:** `.gitlab/duo/flows/proactive-triage.yml`
+
+```text
+fetch_mr_context
+→ run_proactive_validator
+→ score_and_label
+→ post_review_comment
+→ end
+```
+
+### Claude External Agent Flow
+
+**File:** `.gitlab/duo/flows/claude.yaml`
+
+**Supports:**
+
+- Mention triggers
+- Issue assignment
+- MR reviewer assignment
+
+**Installs:**
+
+- `@anthropic-ai/claude-code@latest`
+- Python dependencies
+- Local package (editable mode)
+
+---
+
+## Entry Points
+
+### CLI
+
+**File:** `proactive/cli.py`
+
+**Commands:**
+
+- `review`
+- `review-api`
+- `vt-generate`
+
+**Exit codes:**
+
+| Code | Meaning |
+|------|-----------------|
+| 0    | APPROVED |
+| 1    | BLOCKED |
+| 2    | CONFIG_ERROR |
+| 3    | API_FAILURE |
+| 4    | UNEXPECTED_ERROR |
+
+### Web UI
+
+**File:** `proactive/web_ui.py`  
+**Framework:** Flask
+
+**Routes:**
+
+- `GET /`
+- `POST /generate`
+- `POST /api/generate`
+
+**Run:**
+
+```bash
+python -m proactive.web_ui
+```
+
+---
+
+## Ablation Study
+
+**Run:**
+
+```bash
+python -m research.run_ablation
+```
+
+**Variants:**
+
+- `proactive-full`
+- `proactive-lite`
+- `proactive-strict`
+- `baseline`
+
+---
+
+## Example Failure Case
+
+A merge request claims:
+
+- Full implementation
+- Complete test coverage
+- Production readiness
+
+But the diff is empty.
+
+PROACTIVE detects:
+
+- I2 violation
+- Trust collapse
+- Intent–artifact drift
+
+**Returns:** `BLOCKED`
+
+---
+
+## Verification & Truth (V&T)
+
+Each output includes:
+
+```text
 V&T Statement:
-  - EXISTS: MR analyzed, claims extracted
-  - VERIFIED AGAINST: diff, repo state
-  - NOT CLAIMED: runtime behavior, execution
-  - STATUS: BLOCK
+- EXISTS: [verifiable artifacts]
+- VERIFIED AGAINST: [checked sources]
+- NOT CLAIMED: [unverified items]
+- STATUS: [PASS | WARN | BLOCK]
 ```
 
 ---
 
-## How to Use (GitLab Duo Chat)
+## System Boundaries
 
-1. Open any Merge Request
-2. Open Duo Chat
-3. Run:
+PROACTIVE **does not:**
 
-```
-@proactive review this MR for epistemic safety
-```
+- Execute code
+- Perform runtime validation
+- Run tests itself
+- Conduct full security audits
+- Claim unverified evidence
 
----
+It **analyzes:**
 
-## Project Status
-
-**Version:** v4.0.0
-**Status:** Production-ready (hackathon submission)
-
-### Metrics
-
-- Tests: 90+
-- Pass Rate: 100%
-- Coverage: >80%
-- Duplicate Work: 0
-- Breaking Changes: 0
+- Claims
+- Diffs
+- Metadata
+- Context
 
 ---
 
-## Architecture
-
-PROACTIVE operates as:
-
-```
-Merge Request → Agent Invocation → Invariant Checks → Failure Detection → V&T Output
-```
-
-Integrated with:
-- GitLab Duo Chat
-- CI/CD pipelines
-- Repository-level validation workflows
-
----
-
-## Why This Matters
-
-Modern AI systems fail not because they are malicious, but because they are **epistemically unreliable**.
-
-PROACTIVE treats **truthfulness as a safety requirement**, not a quality preference.
-
-Without enforcement:
-- False claims ship
-- Users act on incorrect information
-- Systems accumulate invisible risk
-
-PROACTIVE stops this at the source.
-
----
-
-## Positioning
-
-This is not just a code-review tool.
-
-PROACTIVE is:
-
-- A **constitutional safety layer**
-- A **governance system for AI outputs**
-- A **foundation for scalable oversight**
-
----
-
-## Relationship to Larger System
-
-PROACTIVE is part of a broader architecture:
-
-- **PROACTIVE** → Validation + enforcement
-- **Living Constitution** → Governance model
-- **SentinelOS** → Safety operating layer
-- **UICare** → Human safety monitoring
-
-This submission focuses on the **enforcement layer**.
-
----
-
-## What Is Fully Implemented
-
-- Invariant enforcement engine (I1–I6)
-- Failure classification (F1–F5)
-- GitLab Duo Chat integration
-- CI/CD validation hooks
-- Test suite (90+ tests)
-- Agent registration + usage documentation
-
----
-
-## What Is Planned (Not Yet Implemented)
-
-- MR Triage Flow (automation layer)
-- Ablation testing framework
-- Semantic drift detection engine
-- V&T auto-generator
-- Multi-agent orchestration
-
-These are documented but **not claimed as complete**.
-
----
-
-## How Judges Can Validate
-
-### Method 1: Duo Chat
-
-```
-@proactive review this MR for epistemic safety
-```
-
-### Method 2: Run Tests
+## Installation
 
 ```bash
 pip install -e ".[dev]"
-pytest tests/ -v --cov=proactive
 ```
-
-### Method 3: Review Documentation
-
-- `docs/agent-usage.md`
-- `README.md`
-- `NARRATIVE.md`
 
 ---
 
-## Design Philosophy
+## Running Tests
 
-PROACTIVE is built on one principle:
+```bash
+pytest tests/ -v --cov=proactive --cov-report=term-missing
+```
 
-> A system that produces confident false claims is unsafe, even if everything else works.
+**CI configuration:**
 
-This project enforces:
-- Truth over fluency
-- Evidence over assumption
-- Safety over convenience
+- Python 3.11 slim
+- Coverage extraction
+- Cobertura artifact output
+
+---
+
+## Project Structure
+
+```text
+.
+├── .ai-catalog-mapping.json
+├── .gitlab-ci.yml
+├── .gitlab/
+│   └── duo/
+│       ├── agents/
+│       └── flows/
+├── AGENTS.md
+├── CLAUDE.md
+├── LICENSE
+├── NARRATIVE.md
+├── PROACTIVE_CODE_REVIEW.md
+├── README.md
+├── pyproject.toml
+├── agents/
+├── docs/
+├── evidence/
+├── flows/
+├── proactive/
+├── research/
+└── tests/
+```
+
+---
+
+## Documentation
+
+| File | Description |
+|------|-------------|
+| `docs/agent-usage.md` | Agent usage guide |
+| `docs/submission-final.md` | Final submission document |
+| `docs/video-script-final.md` | Video script |
+| `docs/demo-runbook-final.md` | Demo runbook |
+| `docs/judge-test-guide-final.md` | Judge testing guide |
+| `docs/fact-check-boundaries.md` | Fact-check boundaries |
+| `docs/research-methodology.md` | Research methodology |
+| `docs/semantic-drift.md` | Semantic drift documentation |
+| `NARRATIVE.md` | Project narrative |
+| `CLAUDE.md` | Claude integration notes |
+
+---
+
+## Design Position
+
+PROACTIVE is:
+
+- A constitutional enforcement engine
+- An epistemic safety layer
+- A claim-validation system
+- A governance primitive
+
+It operates within the broader Living Constitution (TLC) system.
+
+---
+
+## Maintenance Note
+
+There is a nested directory `proactive/proactive/` that contains older or duplicate files. The canonical path is `proactive/`. Cleanup is recommended in a future refactor.
 
 ---
 
 ## License
 
 MIT
-
----
-
-## Author
-
-Corey Alejandro
-San Antonio, TX
-github.com/coreyalejandro
-
----
-
-## V&T Statement
-
-**Exists:**
-- PROACTIVE agent (implemented)
-- GitLab integration (functional)
-- Test suite (90+ tests, passing)
-- Invariant + failure detection system
-
-**Non-existent:**
-- Enhancements #2–#5 (planned, not implemented)
-
-**Unverified:**
-- Performance across external datasets
-- Real-world deployment at scale
-
-**Functional Status:**
-- Fully functional for hackathon submission
-- Production-ready within defined scope
