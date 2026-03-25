@@ -133,7 +133,7 @@ For details, see [Semantic Drift Documentation](docs/semantic-drift.md).
 
 ## Interactive V&T Generator (Enhancement #5)
 
-PROACTIVE includes a **standalone V&T Statement Generator** with CLI and web interface:
+PROACTIVE includes a **standalone V&T Statement Generator** with CLI command, web interface, and JSON API:
 
 - **Claim extraction** with type classification (completion, performance, correctness, security)
 - **Per-claim confidence scoring** with evidence status (verified, inferred, unverified, phantom)
