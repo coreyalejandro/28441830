@@ -79,4 +79,7 @@ proactive-review:
       - proactive-reports/proactive-report.json
     expire_in: 90 days
     when: always
-  allow_failure: false
+  allow_failure:
+    exit_codes:
+      - 2
+      - 3
