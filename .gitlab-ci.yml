@@ -18,13 +18,16 @@ variables:
   GIT_DEPTH: 5
   GIT_STRATEGY: fetch
 
-# Force MR pipelines when an MR exists, so proactive-review always triggers.
-# Without this, GitLab defaults to push pipelines and silently skips MR-only jobs.
+# Run pipelines for merge requests and for branch pushes.
+# Do NOT use `when: never` when $CI_OPEN_MERGE_REQUESTS is set on a branch pipeline:
+# GitLab often creates a branch (push) pipeline first; that rule suppressed the *entire*
+# workflow, so no jobs ran and proactive-review never triggered. MR pipelines still match
+# the first rule; branch pipelines match the second so unit-tests at least run.
+# Prefer creating the MR before follow-up pushes, or use push options:
+#   git push -o merge_request.create -o merge_request.target=main -o merge_request.title="..."
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
-      when: never
     - if: $CI_COMMIT_BRANCH
 
 stages:
