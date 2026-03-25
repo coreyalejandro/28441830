@@ -9,6 +9,10 @@
 # Required Secrets:
 #   - ANTHROPIC_API_KEY: Claude API key for LLM evaluations
 
+variables:
+  GIT_DEPTH: 5
+  GIT_STRATEGY: fetch
+
 stages:
   - test
   - review
