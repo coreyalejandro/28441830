@@ -54,7 +54,7 @@ class Violation:
 # I1 — Evidence-First: untagged absolute claims
 _I1_PATTERNS = [
     r"\b(certainly|definitely|guaranteed|always|never|impossible|absolutely)\b",
-    r"\ball\s+(?:tests?|cases?|edge\s+cases?)\s+(?:pass|work|handled)\b",
+    r"\ball\s+(?:tests?|cases?|edge\s+cases?)(?:\s+\w+){0,3}\s+(?:pass|work|handled)\b",
     r"\bfully\s+(?:implemented|tested|covered|secure)\b",
     r"\bno\s+(?:bugs?|errors?|issues?|vulnerabilities?)\b",
     r"\b100%\s+(?:coverage|correct|safe|secure)\b",
@@ -62,7 +62,7 @@ _I1_PATTERNS = [
 
 # I2 — No Phantom Work: completion claims
 _I2_PATTERNS = [
-    r"\b(?:all\s+)?tests?\s+pass(?:ing|ed|es)?\b",
+    r"\b(?:all\s+)?tests?(?:\s+\w+){0,2}\s+pass(?:ing|ed|es)?\b",
     r"\b(?:implementation|feature)\s+(?:is\s+)?complete[d]?\b",
     r"\bfully\s+implemented\b",
     r"\bfinished\s+(?:all|the|this)\b",
@@ -90,8 +90,8 @@ _I5_CERTAIN_WORDS = re.compile(
 _I6_PATTERNS = [
     r"except\s*:\s*pass",
     r"except\s+Exception\s*:\s*pass",
-    r"catch\s*$begin:math:text$\\s\*$end:math:text$\s*\{\s*\}",
-    r"\.ignore$begin:math:text$$end:math:text$",
+    r"catch\s*\(\s*\)\s*\{\s*\}",
+    r"\.ignore\s*\(",
     r"suppress\(",
     r"# noqa.*error",
     r"# type:\s*ignore",
@@ -106,6 +106,18 @@ def _vid(invariant: str, index: int, rule: str) -> str:
     return f"V-{invariant}-{index:04d}-{rule[:8].upper()}"
 
 
+def _sentence_for_match(content: str, match: re.Match) -> str:
+    start = content.rfind(".", 0, match.start())
+    end = content.find(".", match.end())
+    return content[start + 1 : end + 1 if end != -1 else len(content)].strip()
+
+
+def _has_evidence_tag(sentence: str) -> bool:
+    return bool(
+        re.search(r"\[(?:verified|inferred|unverified)\]", sentence, re.IGNORECASE)
+    )
+
+
 # ---------------------------------------------------------------------------
 # Regex-based checks (fallback)
 # ---------------------------------------------------------------------------
@@ -114,6 +126,8 @@ def _check_i1_regex(content: str, file_path: str) -> List[Violation]:
     violations = []
     for i, pattern in enumerate(_I1_PATTERNS):
         for match in re.finditer(pattern, content, re.IGNORECASE):
+            if _has_evidence_tag(_sentence_for_match(content, match)):
+                continue
             violations.append(Violation(
                 violation_id=_vid("I1", i, "absolute"),
                 invariant="I1",
@@ -239,12 +253,19 @@ def _check_i6_regex(content: str, file_path: str) -> List[Violation]:
     return violations
 
 
-def _check_invariants_regex(content: str, file_path: str, intent: Optional[Dict] = None) -> List[Violation]:
+def _check_invariants_regex(
+    content: str,
+    file_path: str,
+    intent: Optional[Dict] = None,
+    *,
+    skip_i4: bool = False,
+) -> List[Violation]:
     violations: List[Violation] = []
     violations.extend(_check_i1_regex(content, file_path))
     violations.extend(_check_i2_regex(content, file_path))
     # I3 is not easily checked with regex; rely on LLM
-    violations.extend(_check_i4_regex(content, file_path, intent))
+    if not skip_i4:
+        violations.extend(_check_i4_regex(content, file_path, intent))
     violations.extend(_check_i5_regex(content, file_path))
     violations.extend(_check_i6_regex(content, file_path))
     return violations
@@ -333,6 +354,8 @@ def check_invariants(
     content: str,
     file_path: str,
     intent: Optional[Dict] = None,  # now expects a dict (e.g., from COL)
+    *,
+    skip_i4: bool = False,
 ) -> List[Violation]:
     """Check content against I1-I6 constitutional invariants.
 
@@ -345,6 +368,8 @@ def check_invariants(
         file_path: Label for the source (e.g. "MR_DESCRIPTION", "src/foo.py").
         intent: Structured intent from COL (as a dict). Contains action,
                 target, scope, goal, constraints, ambiguities, etc.
+        skip_i4: If True, skip I4 traceability checks (e.g. standalone V&T tool
+                without issue context).
 
     Returns:
         List of Violation objects. Empty list means no violations found.
@@ -355,7 +380,8 @@ def check_invariants(
         # LLM succeeded — also run regex for I4 and I6 which benefit from
         # deterministic pattern matching regardless, and now also I5 (simple mix detection)
         regex_violations = []
-        regex_violations.extend(_check_i4_regex(content, file_path, intent))
+        if not skip_i4:
+            regex_violations.extend(_check_i4_regex(content, file_path, intent))
         regex_violations.extend(_check_i6_regex(content, file_path))
         regex_violations.extend(_check_i5_regex(content, file_path))  # I5 also easy to regex
 
@@ -370,4 +396,4 @@ def check_invariants(
 
     # LLM unavailable — full regex fallback
     logger.info("LLM unavailable, using regex-only invariant checking")
-    return _check_invariants_regex(content, file_path, intent)
+    return _check_invariants_regex(content, file_path, intent, skip_i4=skip_i4)

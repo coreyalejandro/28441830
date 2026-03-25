@@ -115,8 +115,11 @@ def _assess_risk(
     action_risk = _RISK_BY_ACTION.get(action, "MEDIUM")
     if action_risk == "HIGH":
         factors.append(f"Action '{action}' is high-risk")
+        base_risk = "HIGH"
     elif action_risk == "MEDIUM":
         factors.append(f"Action '{action}' carries moderate risk")
+        if base_risk == "LOW":
+            base_risk = "MEDIUM"
 
     # Constraint-based risk
     if any(c in _HIGH_RISK_CONSTRAINTS for c in constraints):

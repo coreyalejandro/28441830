@@ -133,7 +133,7 @@ For details, see [Semantic Drift Documentation](docs/semantic-drift.md).
 
 ## Interactive V&T Generator (Enhancement #5)
 
-PROACTIVE includes a **standalone V&T Statement Generator** with CLI and web interface:
+PROACTIVE includes a **standalone V&T Statement Generator** with CLI command, web interface, and JSON API:
 
 - **Claim extraction** with type classification (completion, performance, correctness, security)
 - **Per-claim confidence scoring** with evidence status (verified, inferred, unverified, phantom)
@@ -153,6 +153,14 @@ python -m proactive.web_ui
 ```
 
 For details, see [V&T Generator Documentation](docs/vt-generator.md).
+
+### Report Artifacts
+
+PROACTIVE reports are persisted as CI artifacts on every merge request pipeline:
+- `proactive-reports/proactive-report.md` - Full markdown review
+- `proactive-reports/proactive-report.json` - Structured JSON (verdict, trust score, violations, claims)
+
+Artifacts are retained for 90 days and downloadable from the pipeline page.
 
 ## Next Planned Work
 
@@ -189,3 +197,4 @@ NARRATIVE.md     # Product narrative
 
 *Part of [Safety Systems Design](https://github.com/coreyalejandro) — Epistemic Safety domain*
 *Platform: SentinelOS — AI Safety Operating Layer*
+

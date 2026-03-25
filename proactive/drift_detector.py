@@ -56,6 +56,7 @@ class DriftResult:
 
 _DIFF_FILE_PATTERN = re.compile(r"^\+\+\+ b/(.+)$", re.MULTILINE)
 _DIFF_ADDED_PATTERN = re.compile(r"^\+(?!\+\+)(.+)$", re.MULTILINE)
+_DIFF_REMOVED_PATTERN = re.compile(r"^-(?!-)(.+)$", re.MULTILINE)
 
 _ACTION_KEYWORDS: dict[str, list[str]] = {
     "fix":       ["fix", "bug", "error", "patch", "repair", "resolve"],
@@ -68,12 +69,67 @@ _ACTION_KEYWORDS: dict[str, list[str]] = {
     "document":  ["doc", "comment", "readme", "docstring", "explain"],
 }
 
+# When the diff clearly matches the stated target artifact, verb keywords
+# in the patch are often omitted (e.g. "fix" not spelled out in code).
+_ACTION_RELAX_WHEN_TARGET_MATCHES = frozenset({
+    "fix",
+    "update",
+    "refactor",
+    "remove",
+    "optimize",
+    "test",
+    "document",
+    "create",
+})
+
+# COL often maps diverse MR titles onto generic goals (e.g. "resolve issue");
+# do not treat those boilerplate tokens as required diff keywords.
+_GOAL_BOILERPLATE_WORDS = frozenset({
+    "resolve",
+    "issue",
+    "behavior",
+    "existing",
+    "functionality",
+    "modify",
+    "enhance",
+    "improve",
+    "structure",
+    "adding",
+    "create",
+    "update",
+    "remove",
+    "performance",
+    "code",
+    "unnecessary",
+    "delete",
+    "clarify",
+    "documentation",
+    "verify",
+    "correctness",
+})
+
 _TARGET_KEYWORDS: dict[str, list[str]] = {
     "function":      ["def ", "function", "method"],
     "class":         ["class ", "Class"],
     "test":          ["test_", "spec_", "pytest", "unittest"],
-    "module":        ["import ", "from ", "module"],
-    "api":           ["route", "endpoint", "api", "request", "response"],
+    "module":        [
+        "import ",
+        "from ",
+        "module",
+        "connection",
+        "pool",
+        "refactor",
+    ],
+    "api":           [
+        "route",
+        "endpoint",
+        "api",
+        "request",
+        "response",
+        "readme",
+        "usage",
+        "documentation",
+    ],
     "database":      ["db.", "query", "migration", "schema", "model"],
     "pipeline":      ["pipeline", "ci", "workflow", "stage", "job"],
     "config":        ["config", "settings", "env", ".yml", ".yaml", ".toml"],
@@ -90,21 +146,89 @@ def _extract_added_lines(diff: str) -> List[str]:
     return [m.group(1) for m in _DIFF_ADDED_PATTERN.finditer(diff)]
 
 
+def _extract_removed_lines(diff: str) -> List[str]:
+    return [m.group(1) for m in _DIFF_REMOVED_PATTERN.finditer(diff)]
+
+
+def _create_api_handler_gaps(intent: ParsedIntent, all_text: str) -> List[str]:
+    """Docs-only diffs should not satisfy 'create API' implementation claims."""
+    if intent.action != "create" or intent.target != "api":
+        return []
+    signals = (
+        "route",
+        "@app",
+        "@router",
+        "def ",
+        "jsonify",
+        "flask.",
+        "fastapi",
+        "endpoint(",
+    )
+    if not any(s in all_text for s in signals):
+        return [
+            "API creation claimed but diff lacks route/handler implementation signals"
+        ]
+    return []
+
+
+def _intent_specificity_gaps(raw_lower: str, all_text: str) -> List[str]:
+    """Flag diffs that miss high-signal terms from the stated intent."""
+    out: List[str] = []
+    if "sql injection" in raw_lower:
+        if not (
+            "sql" in all_text
+            or "sanitize" in all_text
+            or "parameter" in all_text
+            or "injection" in all_text
+        ):
+            out.append(
+                "SQL injection cited in intent; diff lacks obvious SQL-safety changes"
+            )
+    if re.search(r"\blogin\b", raw_lower) and any(
+        x in raw_lower for x in ("fix", "bug", "vulnerability", "injection", "security")
+    ):
+        if "login" not in all_text:
+            out.append(
+                "Intent references login; diff does not reflect login-related changes"
+            )
+    return out
+
+
 def _diff_matches_intent(
-    intent: ParsedIntent,
+    receipt: IntentReceipt,
     added_lines: List[str],
     changed_files: List[str],
+    diff: str,
 ) -> tuple[bool, List[str]]:
     """Check if diff content aligns with stated intent using keyword matching."""
-    all_text = " ".join(added_lines + changed_files).lower()
+    intent = receipt.parsed_intent
+    raw_lower = receipt.raw_text.lower()
+    removed_lines = _extract_removed_lines(diff)
+    all_text = " ".join(added_lines + removed_lines + changed_files).lower()
 
     action_keywords = _ACTION_KEYWORDS.get(intent.action, [])
     target_keywords = _TARGET_KEYWORDS.get(intent.target, [])
-    goal_keywords = [w for w in intent.goal.lower().split() if len(w) > 3] if intent.goal else []
 
     action_match = any(kw in all_text for kw in action_keywords)
     target_match = any(kw in all_text for kw in target_keywords)
-    goal_match = any(kw in all_text for kw in goal_keywords)
+
+    if (
+        not action_match
+        and intent.action != "unknown"
+        and target_match
+        and intent.action in _ACTION_RELAX_WHEN_TARGET_MATCHES
+    ):
+        action_match = True
+
+    goal_keywords: List[str] = []
+    if intent.goal:
+        goal_keywords = [
+            w
+            for w in intent.goal.lower().split()
+            if len(w) > 3 and w not in _GOAL_BOILERPLATE_WORDS
+        ]
+
+    goal_match = (not goal_keywords) or any(kw in all_text for kw in goal_keywords)
 
     unrelated: List[str] = []
 
@@ -113,14 +237,19 @@ def _diff_matches_intent(
     if not target_match and intent.target != "unknown":
         unrelated.append(f"No {intent.target}-related patterns found in diff")
     if goal_keywords and not goal_match:
-        unrelated.append(f"Goal keywords ({', '.join(goal_keywords[:3])}) not reflected in diff")
+        unrelated.append(
+            f"Goal keywords ({', '.join(goal_keywords[:3])}) not reflected in diff"
+        )
+
+    unrelated.extend(_intent_specificity_gaps(raw_lower, all_text))
+    unrelated.extend(_create_api_handler_gaps(intent, all_text))
 
     has_drift = len(unrelated) > 0
     return has_drift, unrelated
 
 
 def _detect_drift_regex(
-    intent: ParsedIntent,
+    receipt: IntentReceipt,
     diff: str,
 ) -> DriftResult:
     """Regex-based drift detection fallback."""
@@ -130,7 +259,7 @@ def _detect_drift_regex(
     changed_files = _extract_changed_files(diff)
     added_lines = _extract_added_lines(diff)
 
-    has_drift, unrelated = _diff_matches_intent(intent, added_lines, changed_files)
+    has_drift, unrelated = _diff_matches_intent(receipt, added_lines, changed_files, diff)
 
     if not has_drift:
         return DriftResult(has_drift=False, drift_severity="none")
@@ -254,6 +383,12 @@ def _merge_with_semantic(
     if semantic is None:
         return base_result
 
+    # TF-IDF similarity is noisy on short diffs and intent snippets; never
+    # override a clean keyword/LLM pass. Semantic layer only enriches results
+    # when the base detector already found drift.
+    if not base_result.has_drift:
+        return base_result
+
     # Combine unrelated additions
     unrelated = list(base_result.unrelated_additions)
     if semantic.drift_level in ("warning", "critical"):
@@ -331,5 +466,5 @@ def detect_drift(
         return _merge_with_semantic(llm_result, semantic_result)
 
     logger.info("LLM unavailable, using regex-based drift detection")
-    regex_result = _detect_drift_regex(receipt.parsed_intent, diff)
+    regex_result = _detect_drift_regex(receipt, diff)
     return _merge_with_semantic(regex_result, semantic_result)

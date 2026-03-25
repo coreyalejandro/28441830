@@ -41,6 +41,8 @@ _PROMPTS_DIR = Path(__file__).parent / "prompts"
 
 _ACTION_PATTERNS: list[tuple[str, str]] = [
     (r"\b(fix(?:es|ed)?|repair|resolve[sd]?|patch(?:ed)?)\b", "fix"),
+    # Prefer "add tests" as test work before generic "add" (create)
+    (r"\badd(?:s|ed)?\s+tests?\b", "test"),
     (r"\b(add(?:s|ed)?|implement(?:s|ed)?|creat(?:e[sd]?|ing)|introduc(?:e[sd]?|ing))\b", "create"),
     (r"\b(refactor(?:s|ed)?|restructur(?:e[sd]?|ing)|reorgani[sz](?:e[sd]?|ing))\b", "refactor"),
     (r"\b(updat(?:e[sd]?|ing)|modif(?:y|ies|ied)|chang(?:e[sd]?|ing))\b", "update"),
@@ -66,7 +68,7 @@ _TARGET_PATTERNS: list[tuple[str, str]] = [
 _SCOPE_PATTERNS: list[tuple[str, str]] = [
     (r"\b(single[_\s]file|one[_\s]file)\b", "single_file"),
     (r"\b(module[_\s]wide|entire[_\s]module|whole[_\s]module)\b", "module"),
-    (r"\b(project[_\s]wide|entire[_\s]project|whole[_\s]project|global)\b", "project"),
+    (r"\b(project[-_\s]wide|entire[_\s]project|whole[_\s]project|global)\b", "project"),
     (r"\b(local|isolated|contained|scoped)\b", "local"),
 ]
 
@@ -241,6 +243,7 @@ def _build_clarification_questions(
     target: str,
     scope: str,
     ambiguities: List[str],
+    confidence: float = 1.0,
 ) -> List[str]:
     questions: List[str] = []
 
@@ -253,9 +256,16 @@ def _build_clarification_questions(
             "What is the target of this change? (e.g. function, class, API endpoint)"
         )
     if scope == "unknown":
-        questions.append(
-            "What is the scope of this change? (e.g. single file, module, project)"
-        )
+        # High-confidence receipts with concrete action+target do not need a
+        # blocking scope question (e.g. clear security fixes).
+        if not (
+            confidence >= 0.85
+            and action != "unknown"
+            and target != "unknown"
+        ):
+            questions.append(
+                "What is the scope of this change? (e.g. single file, module, project)"
+            )
     if "uncertain_approach" in ambiguities:
         questions.append(
             "The approach seems uncertain. Can you describe the specific method you'll use?"
@@ -326,7 +336,9 @@ def compile_intent(text: str) -> IntentReceipt:
         reasoning = None
         confidence = _compute_confidence_fallback(action, target, scope, ambiguities, len(text))
 
-    questions = _build_clarification_questions(action, target, scope, ambiguities)
+    questions = _build_clarification_questions(
+        action, target, scope, ambiguities, confidence
+    )
     needs_clarification = bool(questions) or confidence < 0.5
 
     parsed = ParsedIntent(
