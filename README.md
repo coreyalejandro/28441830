@@ -118,6 +118,19 @@ python -m research.run_ablation --output results.md
 
 For methodology, see [Research Methodology](docs/research-methodology.md).
 
+## Semantic Drift Detection (Enhancement #4)
+
+PROACTIVE includes **semantic drift detection** that compares MR changes against stated intent using TF-IDF cosine similarity:
+
+- **Intent-diff similarity scoring** (0.0 - 1.0) with critical/warning/none thresholds
+- **Per-file analysis** identifying exactly which files are semantically unrelated
+- **Split detection** suggesting MR splits when mixed concerns are detected
+- **Zero external ML dependencies** — pure Python TF-IDF implementation
+
+Semantic drift runs alongside the existing keyword-based and LLM-based drift detectors for comprehensive coverage.
+
+For details, see [Semantic Drift Documentation](docs/semantic-drift.md).
+
 ## Next Planned Work
 
 - Deploy to a public GitLab instance for live demonstration
