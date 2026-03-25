@@ -1,13 +1,19 @@
 # .gitlab-ci.yml
-# PROACTIVE: Constitutional AI safety agent for code review
-# This pipeline enforces epistemic safety invariants (I1-I6) on all merge requests.
+# PROACTIVE: Constitutional AI safety agent for epistemic safety enforcement
 #
-# Dependency Structure:
-#   - unit-tests: pip install -e ".[dev]" (base + dev tools for testing)
-#   - proactive-review: pip install -e . (base only, runtime dependencies)
+# PROACTIVE is a constitutional AI safety agent that catches epistemic failures
+# in merge requests. It extracts claims, validates against six safety invariants
+# (I1-I6), detects scope drift, scores confidence per claim, generates V&T
+# (Verification & Truth) statements, and triages violations by severity.
 #
-# Required Secrets:
-#   - ANTHROPIC_API_KEY: Claude API key for LLM evaluations
+# To invoke PROACTIVE on a merge request:
+#   1. Open the MR in GitLab
+#   2. Open Duo Chat and select the PROACTIVE Code Review agent
+#   3. Ask it to review the MR
+#   4. PROACTIVE analyzes claims, enforces invariants, detects drift,
+#      scores confidence, and generates a V&T statement with findings
+#
+# This pipeline runs unit tests to validate the proactive/ module.
 
 variables:
   GIT_DEPTH: 5
@@ -15,9 +21,7 @@ variables:
 
 stages:
   - test
-  - review
 
-# Run pytest on every pipeline
 unit-tests:
   stage: test
   image: python:3.11-slim
@@ -31,35 +35,3 @@ unit-tests:
         coverage_format: cobertura
         path: coverage.xml
     expire_in: 30 days
-
-# PROACTIVE constitutional review - runs on every pipeline.
-# Reports are persisted as CI artifacts (markdown + JSON) for 90 days.
-proactive-review:
-  stage: review
-  image: python:3.11-slim
-  variables:
-    ANTHROPIC_API_KEY: $ANTHROPIC_API_KEY
-    PROACTIVE_MODEL_CLAIMS: "claude-haiku-4-5-20251001"
-    PROACTIVE_MODEL_INVARIANTS: "claude-haiku-4-5-20251001"
-    PROACTIVE_MODEL_DRIFT: "claude-haiku-4-5-20251001"
-  before_script:
-    - |
-      if [ -z "$ANTHROPIC_API_KEY" ]; then
-        echo "ERROR: ANTHROPIC_API_KEY is required but not set"
-        echo "Please configure ANTHROPIC_API_KEY in project CI/CD variables"
-        exit 1
-      fi
-    - echo "ANTHROPIC_API_KEY is configured"
-  script:
-    - pip install -e .
-    - python -m proactive.cli review-api --output-dir proactive-reports
-  artifacts:
-    paths:
-      - proactive-reports/proactive-report.md
-      - proactive-reports/proactive-report.json
-    expire_in: 90 days
-    when: always
-  allow_failure:
-    exit_codes:
-      - 2
-      - 3
