@@ -213,6 +213,82 @@ def _detect_drift_llm(
 
 
 # ---------------------------------------------------------------------------
+# Semantic drift integration (Enhancement #4)
+# ---------------------------------------------------------------------------
+
+def _run_semantic_drift(
+    receipt: IntentReceipt,
+    diff: str,
+) -> Optional["_SemanticInfo"]:
+    """Run semantic drift detection safely. Returns None on failure."""
+    try:
+        from proactive.semantic_drift_detector import detect_semantic_drift
+        result = detect_semantic_drift(receipt, diff)
+        return _SemanticInfo(
+            similarity=result.similarity_score,
+            drift_level=result.drift_level,
+            drifted_files=list(result.drifted_files),
+            should_split=result.should_split,
+            split_suggestion=result.split_suggestion,
+        )
+    except Exception:
+        logger.warning("Semantic drift detection failed", exc_info=True)
+        return None
+
+
+@dataclass
+class _SemanticInfo:
+    """Internal container for semantic drift results."""
+    similarity: float
+    drift_level: str
+    drifted_files: List[str]
+    should_split: bool
+    split_suggestion: str
+
+
+def _merge_with_semantic(
+    base_result: DriftResult,
+    semantic: Optional["_SemanticInfo"],
+) -> DriftResult:
+    """Merge keyword/LLM drift result with semantic analysis."""
+    if semantic is None:
+        return base_result
+
+    # Combine unrelated additions
+    unrelated = list(base_result.unrelated_additions)
+    if semantic.drift_level in ("warning", "critical"):
+        unrelated.append(
+            f"Semantic similarity: {semantic.similarity:.2f} ({semantic.drift_level})"
+        )
+    if semantic.drifted_files:
+        unrelated.append(
+            f"Semantically drifted files: {', '.join(semantic.drifted_files[:3])}"
+        )
+    if semantic.should_split:
+        unrelated.append(semantic.split_suggestion)
+
+    # Escalate severity if semantic analysis found critical drift
+    severity = base_result.drift_severity
+    if semantic.drift_level == "critical" and severity != "major":
+        severity = "major"
+    elif semantic.drift_level == "warning" and severity == "none":
+        severity = "minor"
+
+    has_drift = base_result.has_drift or semantic.drift_level != "none"
+
+    suggestion = base_result.suggestion
+    if semantic.split_suggestion and semantic.split_suggestion not in suggestion:
+        suggestion = f"{suggestion} {semantic.split_suggestion}".strip()
+
+    return DriftResult(
+        has_drift=has_drift,
+        unrelated_additions=tuple(unrelated),
+        suggestion=suggestion,
+        drift_severity=severity,
+    )
+
+
+# ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
 
@@ -223,7 +299,8 @@ def detect_drift(
     """Detect scope drift between stated intent and actual diff.
 
     Uses Claude for semantic analysis when available, falls back to
-    keyword-based matching when LLM is unavailable.
+    keyword-based matching when LLM is unavailable. Also runs semantic
+    similarity analysis (Enhancement #4) to complement keyword/LLM checks.
 
     Args:
         receipt: Full IntentReceipt from COL layer (includes parsed intent and metadata).
@@ -246,9 +323,13 @@ def detect_drift(
         "confidence": receipt.confidence,
     }
 
+    # Run semantic drift detection (Enhancement #4)
+    semantic_result = _run_semantic_drift(receipt, diff)
+
     llm_result = _detect_drift_llm(intent_dict, diff)
     if llm_result is not None:
-        return llm_result
+        return _merge_with_semantic(llm_result, semantic_result)
 
     logger.info("LLM unavailable, using regex-based drift detection")
-    return _detect_drift_regex(receipt.parsed_intent, diff)
+    regex_result = _detect_drift_regex(receipt.parsed_intent, diff)
+    return _merge_with_semantic(regex_result, semantic_result)
