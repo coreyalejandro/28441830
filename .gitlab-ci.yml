@@ -54,9 +54,6 @@ unit-tests:
 proactive-review:
   stage: review
   image: python:3.11-slim
-  rules:
-    - if: $CI_MERGE_REQUEST_IID
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   variables:
     ANTHROPIC_API_KEY: $ANTHROPIC_API_KEY
     PROACTIVE_MODEL_CLAIMS: "claude-haiku-4-5-20251001"
