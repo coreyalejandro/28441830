@@ -86,6 +86,38 @@ cat docs/evidence/validation_results.json
 | Validation at n=200 | Implemented | `docs/evidence/validation_results.json` |
 | Production GitLab deployment | Not deployed | Runs locally/CI only |
 
+## Automated MR Triage (Enhancement #2)
+
+PROACTIVE includes an **automated MR triage flow** that runs on every merge request:
+
+1. **Fetches MR context** (description, diff, changed files)
+2. **Runs PROACTIVE validator** (I1-I6 invariants, F1-F5 failures)
+3. **Scores severity** (weighted violation scoring)
+4. **Assigns labels** (`safety-critical`, `epistemic-risk`, `phantom-work`, `proactive-pass`)
+5. **Posts V&T comment** to MR discussion
+6. **Blocks merge** on critical violations (I6)
+
+For details, see [Triage Flow Documentation](docs/flow-triage.md).
+
+## Ablation Study (Enhancement #3)
+
+PROACTIVE includes a **research ablation testing framework** comparing 4 variants:
+
+| Variant | Components | Blocking |
+|---------|-----------|----------|
+| PROACTIVE (full) | COL + Contract + Validator (I1-I6) + Drift | Errors only |
+| PROACTIVE-lite | COL + Contract + Validator (I1-I5) | Errors only |
+| PROACTIVE-strict | All layers | Errors + Warnings |
+| Baseline | None | Never |
+
+Run the study:
+```bash
+python -m research.run_ablation
+python -m research.run_ablation --output results.md
+```
+
+For methodology, see [Research Methodology](docs/research-methodology.md).
+
 ## Next Planned Work
 
 - Deploy to a public GitLab instance for live demonstration
