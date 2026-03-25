@@ -86,6 +86,256 @@ cat docs/evidence/validation_results.json
 | Validation at n=200 | Implemented | `docs/evidence/validation_results.json` |
 | Production GitLab deployment | Not deployed | Runs locally/CI only |
 
+## Architecture
+
+### Repository Structure
+
+```
+coreyalejandro/
+│
+├── proactive/                          # Core Python package (15 files)
+│   ├── prompts/
+│   │   ├── compile_intent.txt          # LLM prompt for intent extraction
+│   │   └── extract_claims.txt          # LLM prompt for claim extraction (I1)
+│   ├── cli.py                          # CLI entry point (review-api, vt-generate)
+│   ├── col.py                          # Cognitive Operating Layer (COL)
+│   ├── contract_window.py              # Constitutional constraint window
+│   ├── drift_detector.py               # F5 cross-episode drift detection
+│   ├── gitlab_client.py                # GitLab API integration
+│   ├── llm_client.py                   # Anthropic Claude API client
+│   ├── mr_analyzer.py                  # MR analysis pipeline orchestrator
+│   ├── report_formatter.py             # V&T statement output formatting
+│   ├── validator.py                    # Constitutional validator (I1–I6)
+│   ├── vt_generator.py                 # Standalone V&T generator
+│   └── web_ui.py                       # Flask web interface
+│
+├── tests/                              # 58+ tests, ~83% coverage
+│   ├── test_agent_integration.py
+│   ├── test_col.py
+│   ├── test_contract_window.py
+│   ├── test_drift_detector.py
+│   ├── test_mr_analyzer.py
+│   ├── test_report_formatter.py
+│   ├── test_semantic_drift_detector.py
+│   ├── test_validator.py
+│   ├── test_vt_generator.py
+│   └── test_web_ui.py
+│
+├── .gitlab/
+│   └── duo/
+│       ├── agents/
+│       │   └── proactive-agent.yml     # Agent registration for AI Catalog
+│       └── flows/
+│           ├── claude.yaml             # Claude Code external agent flow
+│           └── proactive-triage.yml    # Automated MR triage flow
+│
+├── docs/
+│   ├── evidence/
+│   │   └── validation_results.json     # n=200 TruthfulQA benchmark
+│   ├── agent-usage.md
+│   ├── flow-triage.md
+│   ├── semantic-drift.md
+│   └── vt-generator.md
+│
+├── evidence/                           # Epistemic safety evidence
+├── research/                           # Ablation study framework
+├── .gitlab-ci.yml                      # CI/CD pipeline (test + review)
+├── AGENTS.md                           # Agent context for GitLab Duo
+├── CLAUDE.md                           # Constitution for Claude Code
+├── NARRATIVE.md                        # Product narrative
+└── pyproject.toml                      # Python project config
+```
+
+### CI/CD Pipeline
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│                         .gitlab-ci.yml                                   │
+│                                                                          │
+│  workflow:                                                               │
+│    rules:                                                                │
+│      - MR event         → run both stages                                │
+│      - branch push only → run test stage only                            │
+│                                                                          │
+│  ┌───────────────────────────┐    ┌──────────────────────────────────┐   │
+│  │   Stage: test              │    │   Stage: review                  │   │
+│  │                            │    │                                  │   │
+│  │  unit-tests                │    │  proactive-review                │   │
+│  │  ├─ python:3.11-slim      │    │  ├─ python:3.11-slim             │   │
+│  │  ├─ pip install -e .[dev] │───▶│  ├─ pip install -e .             │   │
+│  │  ├─ pytest tests/ -v      │    │  ├─ python -m proactive.cli      │   │
+│  │  │    --cov=proactive     │    │  │    review-api --output-dir     │   │
+│  │  │                        │    │  │    proactive-reports           │   │
+│  │  │  Trigger: ALL pushes   │    │  │                               │   │
+│  │  │  Artifacts:            │    │  │  Trigger: MR events ONLY      │   │
+│  │  │   coverage.xml (30d)   │    │  │  allow_failure: false ❌       │   │
+│  │  └────────────────────────│    │  │  Artifacts (when: always):    │   │
+│  └───────────────────────────┘    │  │   proactive-report.md (90d)   │   │
+│                                    │  │   proactive-report.json (90d) │   │
+│                                    │  └──────────────────────────────┘   │
+│                                    └──────────────────────────────────┘   │
+│                                                                          │
+│  Parallel: .gitlab/duo/flows/claude.yaml                                 │
+│  Claude Code agent triggered by @mention / assign / assign_reviewer      │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+### Core Analysis Pipeline
+
+```
+                      MR Event (push / MR open)
+                                │
+                                ▼
+                ┌───────────────────────────────┐
+                │         cli.py                 │
+                │   CLI Entry Point              │
+                │   (review-api / review-local)  │
+                └───────────────┬───────────────┘
+                                │
+                Builds MRContext(title, description, diff,
+                                linked_issues, labels)
+                                │
+                                ▼
+    ┌───────────────────────────────────────────────────────┐
+    │                  mr_analyzer.py                       │
+    │              analyze_mr(context) → MRAnalysisResult   │
+    │                                                       │
+    │   ┌─────────┐  ┌──────────┐  ┌──────────┐  ┌──────┐  │
+    │   │  Step 1  │  │  Step 2   │  │  Step 3  │  │Step 4│  │
+    │   │   COL    │→ │ Contract  │→ │Validator │→ │Drift │  │
+    │   │  Layer   │  │  Window   │  │  (I1-I6) │  │Detect│  │
+    │   └────┬────┘  └────┬─────┘  └────┬─────┘  └──┬───┘  │
+    └────────┼────────────┼─────────────┼────────────┼──────┘
+             │            │             │            │
+             ▼            ▼             ▼            ▼
+      IntentReceipt  ContractWindow  [Violation]  DriftResult
+             │         State            │            │
+             └────────────┬─────────────┘            │
+                          │                          │
+                          ▼                          │
+                ┌─────────────────────┐              │
+                │  MRAnalysisResult   │◀─────────────┘
+                │                     │
+                │  .verdict:          │
+                │  APPROVED ✅        │
+                │  BLOCKED  🚫        │
+                │  FLAGGED  ⚠️        │
+                │  DRIFT_DETECTED 📐  │
+                │  PENDING_CLARIFY ❓  │
+                └─────────┬───────────┘
+                          │
+                          ▼
+                ┌─────────────────────┐
+                │ report_formatter.py  │
+                │ format_review_comment│
+                │ (Markdown + V&T)     │
+                └─────────┬───────────┘
+                          │
+                          ▼
+                ┌─────────────────────┐
+                │  gitlab_client.py    │
+                │  Post MR comment +   │
+                │  Save artifacts      │
+                └─────────────────────┘
+```
+
+### Constitutional Framework
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                    PROACTIVE CONSTITUTION                           │
+│                                                                     │
+│  9 Principles          6 Invariants              5 Failure Classes  │
+│  ┌─┬─┬─┬─┬─┬─┬─┬─┬─┐  ┌────┬────┬────┬────┬────┬────┐             │
+│  │P│R│O│A│C│T│I│V│E│  │ I1 │ I2 │ I3 │ I4 │ I5 │ I6 │             │
+│  └─┴─┴─┴─┴─┴─┴─┴─┴─┘  └────┴────┴────┴────┴────┴────┘             │
+│                                                                     │
+│  I1: Evidence-First — every claim tagged [verified/inferred/unverif]│
+│  I2: No Phantom Work — never say "done" without artifact proof      │
+│  I3: Confidence Requires Verification — high confidence = tested    │
+│  I4: Traceability Mandatory — link every action to its origin       │
+│  I5: Safety Over Fluency — precise-but-verbose > smooth-but-wrong   │
+│  I6: Fail Closed — on violation, STOP and report                    │
+│                                                                     │
+│  F1: Confident False Claims (untagged assertions)                   │
+│  F2: Phantom Completion (TODOs marked done, empty stubs)            │
+│  F3: Persistence Under Correction (ignored review feedback)         │
+│  F4: Harm-Risk Coupling (security code without validation)          │
+│  F5: Cross-Episode Drift (repeated violations across MRs)           │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+### Module Dependencies
+
+```
+                     ┌──────────────┐
+                     │   cli.py     │  ← Entry point
+                     └──────┬───────┘
+                            │
+                ┌───────────┼───────────┐
+                │           │           │
+                ▼           ▼           ▼
+      ┌──────────────┐ ┌────────┐ ┌──────────────────┐
+      │ mr_analyzer  │ │ report │ │  gitlab_client   │
+      │ (orchestrator│ │_format │ │  (GitLab API)    │
+      │  pipeline)   │ │ ter    │ │                  │
+      └──┬──┬──┬──┬─┘ └────────┘ └──────────────────┘
+         │  │  │  │
+ ┌───────┘  │  │  └──────────┐
+ │          │  │             │
+ ▼          ▼  ▼             ▼
+┌─────────┐ ┌──────────┐  ┌──────────────┐
+│  col.py │ │validator │  │drift_detector│
+│  (COL)  │ │  .py     │  │    .py       │
+│         │ │          │  │              │
+│ compile │ │ check_   │  │ detect_drift │
+│ _intent │ │invariants│  │              │
+└────┬────┘ └──────────┘  └──────┬───────┘
+     │                           │
+     │    ┌──────────────────┐   │
+     └───▶│ contract_window  │◀──┘
+          │      .py         │
+          └────────┬─────────┘
+                   │
+                   ▼
+          ┌──────────────────┐
+          │   llm_client.py  │
+          │   (Claude Haiku  │
+          │   + regex fallbk)│
+          └──────────────────┘
+```
+
+### Data Model
+
+```
+col.py                              contract_window.py
+┌─────────────────────┐             ┌──────────────────────────┐
+│    ParsedIntent      │             │  ContractWindowState     │
+│  action, target,     │             │  status: CONFIRMED |     │
+│  scope, goal,        │             │          PENDING         │
+│  constraints         │             │  risk_level: LOW |       │
+└─────────┬───────────┘             │    MEDIUM | HIGH         │
+          │                          └──────────────────────────┘
+┌─────────┴───────────┐
+│   IntentReceipt      │  validator.py            drift_detector.py
+│  raw_text,           │  ┌────────────────────┐  ┌──────────────────┐
+│  parsed_intent,      │  │    Violation        │  │   DriftResult    │
+│  confidence,         │  │  invariant: I1..I6  │  │  has_drift: bool │
+│  ambiguities         │  │  severity, message  │  │  severity, items │
+└──────────────────────┘  └────────────────────┘  └──────────────────┘
+
+mr_analyzer.py
+┌──────────────────────┐  ┌─────────────────────────────────┐
+│      MRContext        │  │      MRAnalysisResult           │
+│  title, description,  │  │  violations, drift, contract,   │
+│  diff, linked_issues, │  │  intent, claims, trust_score    │
+│  labels               │  │                                 │
+└──────────────────────┘  │  .verdict → APPROVED | BLOCKED   │
+                          │    FLAGGED | DRIFT_DETECTED      │
+                          │    PENDING_CLARIFICATION         │
+                          └─────────────────────────────────┘
+```
+
 ## Automated MR Triage (Enhancement #2)
 
 PROACTIVE includes an **automated MR triage flow** that runs on every merge request:
@@ -179,19 +429,6 @@ Artifacts are retained for 90 days and downloadable from the pipeline page.
 **STATUS:** IMPLEMENTED
 
 ---
-
-### Repository Structure
-
-```
-agents/          # GitLab Duo agent definitions
-flows/           # Duo Flow configurations
-proactive/       # Core validation module (15 files)
-tests/           # Test suite (8 files, 58 tests)
-docs/evidence/   # Validation results
-CLAUDE.md        # Agent constitution
-AGENTS.md        # Agent configuration
-NARRATIVE.md     # Product narrative
-```
 
 ---
 
