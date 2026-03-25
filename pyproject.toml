@@ -52,7 +52,7 @@ Issues = "https://gitlab.com/gitlab-ai-hackathon/participants/28441830/-/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["proactive*"]
+include = ["proactive*", "research*"]
 
 [tool.black]
 line-length = 100
