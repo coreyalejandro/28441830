@@ -8,16 +8,30 @@
 #
 # Required Secrets:
 #   - ANTHROPIC_API_KEY: Claude API key for LLM evaluations
+#
+# Pipeline Strategy:
+#   - MR exists? Run MR pipeline (both unit-tests AND proactive-review)
+#   - No MR (push to main/branch)? Run branch pipeline (unit-tests only)
+#   This guarantees proactive-review fires on EVERY merge request. No exceptions.
 
 variables:
   GIT_DEPTH: 5
   GIT_STRATEGY: fetch
 
+# Force MR pipelines when an MR exists, so proactive-review always triggers.
+# Without this, GitLab defaults to push pipelines and silently skips MR-only jobs.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
 stages:
   - test
   - review
 
-# Run pytest on every push
+# Run pytest on every pipeline (branch push or MR)
 unit-tests:
   stage: test
   image: python:3.11-slim
@@ -34,7 +48,8 @@ unit-tests:
         path: coverage.xml
     expire_in: 30 days
 
-# PROACTIVE review via GitLab API (posts comment on MR)
+# PROACTIVE constitutional review — runs on EVERY merge request pipeline.
+# This is not optional. If the system claims to review MRs, it reviews MRs.
 proactive-review:
   stage: review
   image: python:3.11-slim
