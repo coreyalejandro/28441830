@@ -48,13 +48,14 @@ unit-tests:
         path: coverage.xml
     expire_in: 30 days
 
-# PROACTIVE constitutional review — runs on EVERY merge request pipeline.
+# PROACTIVE constitutional review — runs on EVERY pipeline where an MR exists.
 # This is not optional. If the system claims to review MRs, it reviews MRs.
 # Reports are persisted as CI artifacts (markdown + JSON) for 90 days.
 proactive-review:
   stage: review
   image: python:3.11-slim
   rules:
+    - if: $CI_MERGE_REQUEST_IID
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   variables:
     ANTHROPIC_API_KEY: $ANTHROPIC_API_KEY
