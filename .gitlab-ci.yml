@@ -50,6 +50,7 @@ unit-tests:
 
 # PROACTIVE constitutional review — runs on EVERY merge request pipeline.
 # This is not optional. If the system claims to review MRs, it reviews MRs.
+# Reports are persisted as CI artifacts (markdown + JSON) for 90 days.
 proactive-review:
   stage: review
   image: python:3.11-slim
@@ -72,6 +73,12 @@ proactive-review:
   script:
     # Install base runtime dependencies only (no dev tools)
     - pip install -e .
-    # Run constitutional safety review
-    - python -m proactive.cli review-api
+    # Run constitutional safety review (reports saved to proactive-reports/)
+    - python -m proactive.cli review-api --output-dir proactive-reports
+  artifacts:
+    paths:
+      - proactive-reports/proactive-report.md
+      - proactive-reports/proactive-report.json
+    expire_in: 90 days
+    when: always
   allow_failure: false
