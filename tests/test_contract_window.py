@@ -78,7 +78,8 @@ class TestRiskByAction:
         assert c.risk_assessment == "LOW"
 
     def test_test_is_low_risk(self):
-        c = make_contract("Add tests for the authentication module")
+        # Use a module name that does not trigger the security constraint regex
+        c = make_contract("Add tests for the billing module")
         assert c.risk_assessment in ("LOW", "MEDIUM")
 
 

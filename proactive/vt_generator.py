@@ -47,6 +47,7 @@ _CLAIM_PATTERNS = [
     (r"\bO\([^)]+\)", "performance"),
     (r"\b\d+x\s+(?:faster|slower|improvement)\b", "performance"),
     (r"\breduced\s+(?:latency|time|memory)\b", "performance"),
+    (r"\breduces?\s+(?:latency|time|memory)\b", "performance"),
     (r"\bfixes?\s+(?:the\s+)?bug\b", "correctness"),
     (r"\bresolves?\s+(?:the\s+)?issue\b", "correctness"),
     (r"\bno\s+(?:more\s+)?(?:errors?|bugs?|issues?)\b", "correctness"),
@@ -297,7 +298,7 @@ def render_markdown(result: VTGeneratorResult) -> str:
             conf_pct = f"{int(c.confidence * 100)}%"
             icon = {
                 "verified": "\u2705",
-                "inferred": "\ud83d\udfe1",
+                "inferred": "\U0001f7e1",  # large yellow circle
                 "unverified": "\u26a0\ufe0f",
                 "phantom": "\u274c",
             }.get(c.evidence_status, "\u2753")
@@ -320,7 +321,7 @@ def render_markdown(result: VTGeneratorResult) -> str:
             icon = "\u274c" if v.severity == "ERROR" else "\u26a0\ufe0f"
             lines.append(f"- {icon} `[{v.invariant}]` {v.message}")
             if v.suggested_fix:
-                lines.append(f"  - \ud83d\udca1 {v.suggested_fix}")
+                lines.append(f"  - \U0001f4a1 {v.suggested_fix}")
         lines.append("")
 
     # Drift
@@ -448,7 +449,9 @@ def generate_vt_statement(
     }
 
     # Check invariants
-    violations = check_invariants(description, "INPUT_TEXT", intent=intent_dict)
+    violations = check_invariants(
+        description, "INPUT_TEXT", intent=intent_dict, skip_i4=True
+    )
 
     # Detect drift
     drift = None

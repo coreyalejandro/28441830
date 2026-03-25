@@ -110,6 +110,7 @@ PERFORMANCE_PATTERNS = [
     (r"\bO\([^)]+\)", "performance"),
     (r"\b\d+x\s+(?:faster|slower|improvement)\b", "performance"),
     (r"\breduced\s+(?:latency|time|memory)\b", "performance"),
+    (r"\breduces?\s+(?:latency|time|memory)\b", "performance"),
 ]
 
 CORRECTNESS_PATTERNS = [
