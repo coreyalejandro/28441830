@@ -29,6 +29,9 @@ coverage.xml
 venv/
 env/
 
+# Demo media (GitHub file limit 100 MB; host large assets elsewhere)
+proactive-demo/public/*.mp4
+
 # OS / editor
 .DS_Store
 *.swp
