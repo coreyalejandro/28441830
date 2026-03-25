@@ -154,6 +154,14 @@ python -m proactive.web_ui
 
 For details, see [V&T Generator Documentation](docs/vt-generator.md).
 
+### Report Artifacts
+
+PROACTIVE reports are persisted as CI artifacts on every merge request pipeline:
+- `proactive-reports/proactive-report.md` - Full markdown review
+- `proactive-reports/proactive-report.json` - Structured JSON (verdict, trust score, violations, claims)
+
+Artifacts are retained for 90 days and downloadable from the pipeline page.
+
 ## Next Planned Work
 
 - Deploy to a public GitLab instance for live demonstration
