@@ -131,6 +131,29 @@ Semantic drift runs alongside the existing keyword-based and LLM-based drift det
 
 For details, see [Semantic Drift Documentation](docs/semantic-drift.md).
 
+## Interactive V&T Generator (Enhancement #5)
+
+PROACTIVE includes a **standalone V&T Statement Generator** with CLI and web interface:
+
+- **Claim extraction** with type classification (completion, performance, correctness, security)
+- **Per-claim confidence scoring** with evidence status (verified, inferred, unverified, phantom)
+- **Multiple output formats**: Markdown and JSON
+- **CLI command**: `python -m proactive.cli vt-generate --description "..."`
+- **Web UI**: `python -m proactive.web_ui` (requires Flask)
+- **JSON API**: `POST /api/generate` for programmatic access
+
+```bash
+# CLI usage
+python -m proactive.cli vt-generate --description "Fix the login bug. All tests pass." --format markdown
+
+# Web UI
+pip install flask
+python -m proactive.web_ui
+# Opens at http://localhost:5000
+```
+
+For details, see [V&T Generator Documentation](docs/vt-generator.md).
+
 ## Next Planned Work
 
 - Deploy to a public GitLab instance for live demonstration
