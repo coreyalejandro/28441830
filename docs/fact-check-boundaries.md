@@ -28,7 +28,7 @@ These artifacts are in the repository and can be independently confirmed:
 | GitLab Duo triage flow | `.gitlab/duo/flows/proactive-triage.yml` | Defined |
 | Claude Code flow | `.gitlab/duo/flows/claude.yaml` | Defined |
 | CI/CD pipeline | `.gitlab-ci.yml` | Configured |
-| Test suite | `tests/` (12 files) | 731 tests, 72% coverage (measured 2026-10-17; see RESULTS.md) |
+| Test suite | `tests/` (12 files) | 732 tests, 72% coverage (measured 2026-10-17; see RESULTS.md) |
 | Ablation study framework | `research/` (6 files) | Implemented |
 | Demo MR (phantom completion) | MR !9 | Open, diff verifiable |
 | Narrative documentation | `NARRATIVE.md` | Written |

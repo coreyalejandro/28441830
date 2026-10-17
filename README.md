@@ -2,7 +2,7 @@
 
 ## Constitutional Epistemic Safety Agent for GitLab Duo Chat
 
-**Version:** 4.1.0  
+**Version:** 4.1.1  
 **Language:** Python  
 **License:** MIT  
 **Status:** Production-ready within defined hackathon scope
@@ -17,7 +17,7 @@ Run everything from a fresh clone with one command:
 make reproduce
 ```
 
-- **731 tests pass**, 72% coverage
+- **732 tests pass**, 72% coverage
 - **Ablation on 120 synthetic MRs:** full PROACTIVE F1 0.879, precision 0.959, false-positive rate 3.2%; baseline recall 0%
 - **F1–F4 caught 42/42. F5 cross-episode drift caught 0/10** (needs multi-MR history; next research item)
 - **MR !9 demo:** BLOCKED, exit code 1

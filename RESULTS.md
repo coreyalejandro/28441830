@@ -8,7 +8,7 @@ Measured 2026-10-17, Python 3.13, regex mode (no LLM calls, no API key, no rando
 
 | Claim | Evidence file | How to reproduce |
 |---|---|---|
-| 731 tests pass, 0 skipped | `results/junit.xml` | `make test` |
+| 732 tests pass, 0 skipped | `results/junit.xml` | `make test` |
 | 72% line coverage (1,749 statements) | `results/coverage.xml` | `make test` |
 | Full PROACTIVE: accuracy 89.2%, precision 95.9%, recall 81.0%, F1 0.879, false-positive rate 3.2% on 120 synthetic MRs | `results/ablation_results.json` | `make ablation` |
 | Baseline (no checks): accuracy 51.7%, recall 0% | same | same |
