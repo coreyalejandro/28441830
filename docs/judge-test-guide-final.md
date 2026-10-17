@@ -50,8 +50,8 @@ pytest tests/ -v --cov=proactive
 ```
 
 Expected output:
-- 58+ tests pass
-- 83%+ coverage
+- 731 tests pass
+- 72% coverage
 - Key tests to look for:
   - `test_mr_analyzer.py` — exercises the full pipeline (COL → Contract → Validator → Drift)
   - `test_validator.py` — tests I1–I6 invariant detection
@@ -93,6 +93,6 @@ For judges who want to understand the architecture without running code:
 | I1–I6 invariant logic | `proactive/validator.py` |
 | Full pipeline | `proactive/mr_analyzer.py` |
 | Severity scoring | `proactive/severity_scorer.py` |
-| Test suite | `tests/` (12 files, 58+ tests) |
+| Test suite | `tests/` (16 files, 731 tests) |
 | CI configuration | `.gitlab-ci.yml` |
 | Claim boundaries | `docs/fact-check-boundaries.md` |

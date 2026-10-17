@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proactive"
-version = "4.0.0"
+version = "4.1.0"
 description = "PROACTIVE: Constitutional AI safety agent for code review"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [
-    {name = "Corey Alejandro", email = "corey@example.com"}
+    {name = "Corey Alejandro", email = "corey@coreyalejandro.com"}
 ]
 keywords = ["ai", "safety", "code-review", "constitutional-ai"]
 classifiers = [
@@ -43,6 +43,7 @@ dev = [
     "mypy>=0.900",                # Type checker
     "ruff>=0.1.0",                # Linter
     "pre-commit>=3.0",            # Git hooks
+    "flask>=2.0",                 # Web UI (V&T generator) tests
 ]
 
 [project.urls]

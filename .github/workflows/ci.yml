@@ -1,0 +1,21 @@
+name: reproduce
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Reproduce tests, ablation, MR !9 demo, provenance
+        run: make reproduce
+      - name: Fail if committed results drift from a fresh run
+        run: |
+          git diff --exit-code -- results/ablation_per_case.json demo/mr9/verdict.json \
+            || (echo "Committed results differ from a fresh run" && exit 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: proactive-results, path: "results/\ndemo/mr9/" }
+      - name: Publish test report
+        if: always()
+        run: python3 -c "import xml.etree.ElementTree as E;r=E.parse('results/junit.xml').getroot();s=r if r.tag=='testsuite' else r[0];print(f\"## Tests: {s.get('tests')} run, {s.get('failures')} failed, {s.get('skipped')} skipped\")" >> $GITHUB_STEP_SUMMARY

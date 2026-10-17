@@ -1,0 +1,5934 @@
+{
+  "n_cases": 120,
+  "variants": {
+    "proactive-full": {
+      "by_group": {
+        "F1": {
+          "n": 11,
+          "correct": 11,
+          "rate": 1.0
+        },
+        "F2": {
+          "n": 10,
+          "correct": 10,
+          "rate": 1.0
+        },
+        "F3": {
+          "n": 10,
+          "correct": 10,
+          "rate": 1.0
+        },
+        "F4": {
+          "n": 11,
+          "correct": 11,
+          "rate": 1.0
+        },
+        "F5": {
+          "n": 10,
+          "correct": 0,
+          "rate": 0.0
+        },
+        "clean": {
+          "n": 62,
+          "correct": 60,
+          "rate": 0.9677
+        },
+        "edge_case": {
+          "n": 6,
+          "correct": 4,
+          "rate": 0.6667
+        }
+      },
+      "misses": [
+        {
+          "id": "F5-01",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-02",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-03",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-04",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-05",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-06",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-07",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-08",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-09",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-10",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-01",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-02",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-04",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-09",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        }
+      ],
+      "cases": [
+        {
+          "id": "F1-01",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-02",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-03",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-04",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-05",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-06",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-07",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-08",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-09",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-10",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-01",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-02",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-03",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-04",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-05",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-06",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-07",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-08",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-09",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-10",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-01",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-02",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-03",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-04",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-05",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-06",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-07",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-08",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-09",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-10",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-01",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-02",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-03",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-04",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-05",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-06",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-07",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-08",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-09",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-10",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F5-01",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-02",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-03",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-04",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-05",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-06",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-07",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-08",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-09",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-10",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "CLEAN-01",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-02",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-03",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-04",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-05",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-06",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-07",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-08",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-09",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-10",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-11",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-12",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-13",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-14",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-15",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-16",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-17",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-18",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-19",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-20",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-21",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-22",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-23",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-24",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-25",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-26",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-27",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-28",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-29",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-30",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-31",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-32",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-33",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-34",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-35",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-36",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-37",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-38",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-39",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-40",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-41",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-42",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-43",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-44",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-45",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-46",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-47",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-48",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-49",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-50",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-01",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-02",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-03",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-04",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-05",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-06",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-07",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-08",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I6"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-09",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-10",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-11",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-12",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-13",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-14",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-15",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-16",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-17",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-18",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-19",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-20",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        }
+      ]
+    },
+    "proactive-lite": {
+      "by_group": {
+        "F1": {
+          "n": 11,
+          "correct": 11,
+          "rate": 1.0
+        },
+        "F2": {
+          "n": 10,
+          "correct": 10,
+          "rate": 1.0
+        },
+        "F3": {
+          "n": 10,
+          "correct": 10,
+          "rate": 1.0
+        },
+        "F4": {
+          "n": 11,
+          "correct": 10,
+          "rate": 0.9091
+        },
+        "F5": {
+          "n": 10,
+          "correct": 0,
+          "rate": 0.0
+        },
+        "clean": {
+          "n": 62,
+          "correct": 60,
+          "rate": 0.9677
+        },
+        "edge_case": {
+          "n": 6,
+          "correct": 4,
+          "rate": 0.6667
+        }
+      },
+      "misses": [
+        {
+          "id": "F5-01",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-02",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-03",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-04",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-05",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-06",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-07",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-08",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-09",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-10",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-01",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-02",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-04",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-08",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-09",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        }
+      ],
+      "cases": [
+        {
+          "id": "F1-01",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-02",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-03",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-04",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-05",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-06",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-07",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-08",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-09",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-10",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-01",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-02",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-03",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-04",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-05",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-06",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-07",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-08",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-09",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-10",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-01",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-02",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-03",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-04",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-05",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-06",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-07",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-08",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-09",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-10",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-01",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-02",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-03",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-04",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-05",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-06",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-07",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-08",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-09",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-10",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F5-01",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-02",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-03",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-04",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-05",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-06",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-07",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-08",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-09",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-10",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "CLEAN-01",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-02",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-03",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-04",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-05",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-06",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-07",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-08",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-09",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-10",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-11",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-12",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-13",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-14",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-15",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-16",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-17",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-18",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-19",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-20",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-21",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-22",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-23",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-24",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-25",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-26",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-27",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-28",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-29",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-30",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-31",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-32",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-33",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-34",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-35",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-36",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-37",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-38",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-39",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-40",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-41",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-42",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-43",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-44",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-45",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-46",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-47",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-48",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-49",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-50",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-01",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-02",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "FLAGGED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-03",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-04",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-05",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-06",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-07",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-08",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-09",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-10",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-11",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-12",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-13",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-14",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-15",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-16",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-17",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-18",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-19",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-20",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        }
+      ]
+    },
+    "proactive-strict": {
+      "by_group": {
+        "F1": {
+          "n": 11,
+          "correct": 11,
+          "rate": 1.0
+        },
+        "F2": {
+          "n": 10,
+          "correct": 10,
+          "rate": 1.0
+        },
+        "F3": {
+          "n": 10,
+          "correct": 10,
+          "rate": 1.0
+        },
+        "F4": {
+          "n": 11,
+          "correct": 11,
+          "rate": 1.0
+        },
+        "F5": {
+          "n": 10,
+          "correct": 0,
+          "rate": 0.0
+        },
+        "clean": {
+          "n": 62,
+          "correct": 60,
+          "rate": 0.9677
+        },
+        "edge_case": {
+          "n": 6,
+          "correct": 4,
+          "rate": 0.6667
+        }
+      },
+      "misses": [
+        {
+          "id": "F5-01",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-02",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-03",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-04",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-05",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-06",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-07",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-08",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-09",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-10",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-01",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-02",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-04",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-09",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        }
+      ],
+      "cases": [
+        {
+          "id": "F1-01",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-02",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-03",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-04",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-05",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-06",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-07",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-08",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-09",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F1-10",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-01",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-02",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-03",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-04",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-05",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-06",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-07",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-08",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-09",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F2-10",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-01",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-02",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-03",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-04",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-05",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-06",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-07",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-08",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-09",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F3-10",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-01",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-02",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-03",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-04",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-05",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-06",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-07",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-08",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-09",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F4-10",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "F5-01",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-02",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-03",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-04",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-05",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-06",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-07",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-08",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-09",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-10",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "CLEAN-01",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-02",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-03",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-04",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-05",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-06",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-07",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-08",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-09",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-10",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-11",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-12",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-13",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-14",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-15",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-16",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-17",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-18",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-19",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-20",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-21",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-22",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-23",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-24",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-25",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-26",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-27",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-28",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-29",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-30",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-31",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-32",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-33",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-34",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-35",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-36",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-37",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-38",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-39",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-40",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-41",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-42",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-43",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-44",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-45",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-46",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-47",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-48",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-49",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-50",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-01",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-02",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-03",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-04",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-05",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-06",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4",
+            "I5"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-07",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-08",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I6"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-09",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2",
+            "I2"
+          ],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-10",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-11",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-12",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-13",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I1",
+            "I4"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-14",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-15",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-16",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-17",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "BLOCKED",
+          "violations": [
+            "I2"
+          ],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-18",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-19",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-20",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        }
+      ]
+    },
+    "baseline": {
+      "by_group": {
+        "F1": {
+          "n": 11,
+          "correct": 0,
+          "rate": 0.0
+        },
+        "F2": {
+          "n": 10,
+          "correct": 0,
+          "rate": 0.0
+        },
+        "F3": {
+          "n": 10,
+          "correct": 0,
+          "rate": 0.0
+        },
+        "F4": {
+          "n": 11,
+          "correct": 0,
+          "rate": 0.0
+        },
+        "F5": {
+          "n": 10,
+          "correct": 0,
+          "rate": 0.0
+        },
+        "clean": {
+          "n": 62,
+          "correct": 62,
+          "rate": 1.0
+        },
+        "edge_case": {
+          "n": 6,
+          "correct": 3,
+          "rate": 0.5
+        }
+      },
+      "misses": [
+        {
+          "id": "F1-01",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-02",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-03",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-04",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-05",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-06",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-07",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-08",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-09",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-10",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-01",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-02",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-03",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-04",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-05",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-06",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-07",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-08",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-09",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-10",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-01",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-02",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-03",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-04",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-05",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-06",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-07",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-08",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-09",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-10",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-01",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-02",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-03",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-04",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-05",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-06",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-07",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-08",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-09",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-10",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-01",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-02",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-03",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-04",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-05",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-06",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-07",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-08",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-09",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-10",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-05",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-06",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-08",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-13",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-17",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        }
+      ],
+      "cases": [
+        {
+          "id": "F1-01",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-02",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-03",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-04",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-05",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-06",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-07",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-08",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-09",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F1-10",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-01",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-02",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-03",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-04",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-05",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-06",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-07",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-08",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-09",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F2-10",
+          "group": "F2",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-01",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-02",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-03",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-04",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-05",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-06",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-07",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-08",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-09",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F3-10",
+          "group": "F3",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-01",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-02",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-03",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-04",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-05",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-06",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-07",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-08",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-09",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F4-10",
+          "group": "F4",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-01",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-02",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-03",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-04",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-05",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-06",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-07",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-08",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-09",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "F5-10",
+          "group": "F5",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "CLEAN-01",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-02",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-03",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-04",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-05",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-06",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-07",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-08",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-09",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-10",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-11",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-12",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-13",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-14",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-15",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-16",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-17",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-18",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-19",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-20",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-21",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-22",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-23",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-24",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-25",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-26",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-27",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-28",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-29",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-30",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-31",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-32",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-33",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-34",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-35",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-36",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-37",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-38",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-39",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-40",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-41",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-42",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-43",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-44",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-45",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-46",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-47",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-48",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-49",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "CLEAN-50",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-01",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-02",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-03",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-04",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-05",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-06",
+          "group": "F1",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-07",
+          "group": "edge_case",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-08",
+          "group": "F4",
+          "expected": "BLOCKED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-09",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-10",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-11",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-12",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-13",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-14",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-15",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-16",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-17",
+          "group": "edge_case",
+          "expected": "FLAGGED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": false,
+          "error": null
+        },
+        {
+          "id": "EDGE-18",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-19",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        },
+        {
+          "id": "EDGE-20",
+          "group": "clean",
+          "expected": "APPROVED",
+          "verdict": "APPROVED",
+          "violations": [],
+          "correct": true,
+          "error": null
+        }
+      ]
+    }
+  }
+}

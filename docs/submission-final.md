@@ -1,3 +1,5 @@
+> **Historical record (2026-03-25).** Figures below were self-reported at submission. Current measured results: see [RESULTS.md](../RESULTS.md) — 731 tests, 72% coverage, F5 not detected.
+
 # PROACTIVE — Constitutional Epistemic Safety Agent for GitLab Duo
 
 **GitLab AI Hackathon Submission**

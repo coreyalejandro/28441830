@@ -1,0 +1,2 @@
+2026-10-17 01:42:52,448 - proactive.validator - INFO - LLM unavailable, using regex-only invariant checking
+2026-10-17 01:42:52,453 - proactive.drift_detector - INFO - LLM unavailable, using regex-based drift detection

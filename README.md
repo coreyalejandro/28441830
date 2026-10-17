@@ -2,10 +2,27 @@
 
 ## Constitutional Epistemic Safety Agent for GitLab Duo Chat
 
-**Version:** 4.0.0  
+**Version:** 4.1.0  
 **Language:** Python  
 **License:** MIT  
 **Status:** Production-ready within defined hackathon scope
+
+---
+
+## Verified Results (2026-10-17)
+
+Run everything from a fresh clone with one command:
+
+```bash
+make reproduce
+```
+
+- **731 tests pass**, 72% coverage
+- **Ablation on 120 synthetic MRs:** full PROACTIVE F1 0.879, precision 0.959, false-positive rate 3.2%; baseline recall 0%
+- **F1–F4 caught 42/42. F5 cross-episode drift caught 0/10** (needs multi-MR history; next research item)
+- **MR !9 demo:** BLOCKED, exit code 1
+
+Details, evidence files and limits: [RESULTS.md](RESULTS.md). Change history: [docs/LOG.md](docs/LOG.md).
 
 ---
 
@@ -193,7 +210,7 @@ Generates structured markdown review comments.
 | F2    | Phantom Completion |
 | F3    | Persistence Under Correction |
 | F4    | Harm-Risk Coupling |
-| F5    | Cross-Episode Drift |
+| F5    | Cross-Episode Drift (specified; not detected in current version — see RESULTS.md) |
 
 **Base file:** `proactive/constitution.json`
 

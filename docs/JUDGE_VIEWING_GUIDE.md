@@ -62,7 +62,7 @@ cd 28441830
 pip install -e ".[dev]"
 pytest tests/ -v --cov=proactive
 ```
-58+ tests, 83% coverage. The phantom completion detection test exercises the exact MR !9 scenario.
+731 tests, 72% coverage (measured 2026-10-17). The phantom completion detection test exercises the exact MR !9 scenario.
 
 ### Option 3: Run PROACTIVE locally
 ```bash

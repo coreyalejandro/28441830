@@ -28,7 +28,7 @@ These artifacts are in the repository and can be independently confirmed:
 | GitLab Duo triage flow | `.gitlab/duo/flows/proactive-triage.yml` | Defined |
 | Claude Code flow | `.gitlab/duo/flows/claude.yaml` | Defined |
 | CI/CD pipeline | `.gitlab-ci.yml` | Configured |
-| Test suite | `tests/` (12 files) | 58+ tests, 83% coverage |
+| Test suite | `tests/` (12 files) | 731 tests, 72% coverage (measured 2026-10-17; see RESULTS.md) |
 | Ablation study framework | `research/` (6 files) | Implemented |
 | Demo MR (phantom completion) | MR !9 | Open, diff verifiable |
 | Narrative documentation | `NARRATIVE.md` | Written |
@@ -43,7 +43,7 @@ These claims appear in the repository but have not been confirmed by an external
 |-------|--------|--------------------|
 | "100% detection rate on n=200 TruthfulQA" | README.md | Self-reported. The validation script and results file exist, but no external party has reproduced the benchmark. |
 | "0% false positive rate" | README.md | Self-reported. Based on internal test runs. No adversarial testing by a third party. |
-| "83% test coverage" | README.md | Based on local `pytest --cov` runs. Judges can reproduce with `pytest tests/ -v --cov=proactive`. |
+| "72% test coverage" (corrected from 83%) | README.md | Based on local `pytest --cov` runs. Judges can reproduce with `pytest tests/ -v --cov=proactive`. |
 | LLM-augmented analysis quality | Multiple files | Depends on Claude API availability and model behavior. Regex fallback is deterministic and tested. |
 
 ## What DOES NOT EXIST

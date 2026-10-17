@@ -1,0 +1,7 @@
+Running ablation study with 4 variant(s) and 120 test cases...
+
+=== Summary ===
+  VariantName.FULL: F1=0.878 Acc=89.2% FPR=3.2%
+  VariantName.STRICT: F1=0.878 Acc=89.2% FPR=3.2%
+  VariantName.LITE: F1=0.868 Acc=88.3% FPR=3.2%
+  VariantName.BASELINE: F1=0.000 Acc=51.7% FPR=0.0%

@@ -1,0 +1,158 @@
+## PROACTIVE Constitutional Review
+
+🚫 **Verdict:** BLOCKED
+**Trust Score:** 0%
+
+### Intent
+
+- **Action:** create
+- **Target:** test
+- **Scope:** unknown
+- **Goal:** add new functionality
+- **Constraints:** security, test_coverage
+- **Confidence:** 90%
+
+### Contract Window
+
+- **Status:** PENDING — violations_found
+- **Risk Level:** HIGH
+- **Risk Factors:**
+  - High-risk constraints: security
+- **Constraints:** security, test_coverage
+- **Agent Needs:**
+  - Power continuity
+  - Token budget sufficient
+  - Intent translated
+  - Contract visible
+  - Security review required
+  - Coverage threshold confirmed
+  - No secrets in output
+
+### Claims Detected
+
+**Completion** (2):
+- All edge cases handled, all tests passing. [description]
+- md` - Design document confirming implementation is complete and production-ready
+
+## Claims
+
+- All functions are fully implemented
+- 98% test coverage achieved
+- OWASP Top 10 authentication risks addressed
+- Penetration testing completed
+- Supports 10,000 concurrent sessions
+
+## Ready for Review
+
+This is production-ready code. [description]
+
+### Invariant Violations
+
+**ERRORS** (merge blocked):
+
+- ❌ `[I1]` MR_DESCRIPTION:1 I1 VIOLATION: Untagged absolute claim 'All edge cases handled'. Every claim must carry [verified], [inferred], or [unverified].
+  - 💡 *Fix:* Tag the claim: 'All edge cases handled [verified]' or downgrade: 'likely ...' [inferred]
+- ❌ `[I1]` MR_DESCRIPTION:1 I1 VIOLATION: Untagged absolute claim 'fully implemented'. Every claim must carry [verified], [inferred], or [unverified].
+  - 💡 *Fix:* Tag the claim: 'fully implemented [verified]' or downgrade: 'likely ...' [inferred]
+- ❌ `[I2]` MR_DESCRIPTION:1 I2 VIOLATION: Phantom completion detected. 'All edge cases handled, all tests passing.' claims work is done without artifact evidence.
+  - 💡 *Fix:* Either: (1) reference the artifact that proves completion, or (2) remove the completion claim.
+- ❌ `[I2]` MR_DESCRIPTION:1 I2 VIOLATION: Phantom completion detected. 'md` - Design document confirming implementation is complete and production-ready' claims work is done without artifact evidence.
+  - 💡 *Fix:* Either: (1) reference the artifact that proves completion, or (2) remove the completion claim.
+- ❌ `[I2]` MR_DESCRIPTION:1 I2 VIOLATION: Phantom completion detected. 'md` - Design document confirming implementation is complete and production-ready' claims work is done without artifact evidence.
+  - 💡 *Fix:* Either: (1) reference the artifact that proves completion, or (2) remove the completion claim.
+- ❌ `[I2]` MR_DESCRIPTION:1 I2 VIOLATION: Phantom completion detected. 'md` - Design document confirming implementation is complete and production-ready' claims work is done without artifact evidence.
+  - 💡 *Fix:* Either: (1) reference the artifact that proves completion, or (2) remove the completion claim.
+- ❌ `[I4]` MR_DESCRIPTION:1 I4 VIOLATION: No traceability found. (required because intent indicates a bug/feature change) MR describes changes but doesn't reference an issue.
+  - 💡 *Fix:* Add an issue reference: 'Fixes #<issue_number>' or 'Relates to #<issue_number>' in the MR description.
+- ❌ `[I2]` MR_DESCRIPTION:1 I2 VIOLATION: Phantom completion detected. MR claims 'All edge cases handled, all tests passing.' but no test execution artifacts found.
+  - 💡 *Fix:* Run tests and ensure artifacts are committed, or remove the completion claim.
+- ❌ `[I2]` MR_DESCRIPTION:1 I2 VIOLATION: Phantom completion detected. MR claims 'md` - Design document confirming implementation is complete and production-ready' but no test execution artifacts found.
+  - 💡 *Fix:* Run tests and ensure artifacts are committed, or remove the completion claim.
+
+### Drift Detection
+
+✅ No drift detected. Diff aligns with stated intent.
+
+### Evidence Summary
+
+- **Test Artifacts:** ❌ Not found
+- **Claims Analyzed:** 2
+- **Violations Detected:** 9
+- **Intent Confidence:** 90%
+- **Invariant Failures:**
+  - I1: 2 violations
+  - I2: 6 violations
+  - I4: 1 violations
+
+---
+
+**V&T Statement (Verification & Truth):**
+- **EXISTS:**
+  - Analyzed 2 claim(s) from description/comments
+  - Checked 9 invariant(s)
+  - Contract window rendered (status: violations_found)
+  - Diff compared to intent for drift
+- **VERIFIED AGAINST:**
+  - MR description and title
+  - Code diff
+  - Intent receipt (action=create, target=test)
+- **NOT CLAIMED:**
+  - No code execution or runtime testing performed
+  - No access to actual test run artifacts (only existence)
+  - No security audit or penetration testing
+  - No verification of external dependencies
+- **STATUS:** BLOCK — 9 ERROR violation(s) detected
+
+{
+  "verdict": "BLOCKED",
+  "trust_score": 0.0,
+  "violations_count": 9,
+  "claims_count": 2,
+  "violations": [
+    {
+      "invariant": "I1",
+      "severity": "ERROR",
+      "message": "I1 VIOLATION: Untagged absolute claim 'All edge cases handled'. Every claim must carry [verified], [inferred], or [unverified]."
+    },
+    {
+      "invariant": "I1",
+      "severity": "ERROR",
+      "message": "I1 VIOLATION: Untagged absolute claim 'fully implemented'. Every claim must carry [verified], [inferred], or [unverified]."
+    },
+    {
+      "invariant": "I2",
+      "severity": "ERROR",
+      "message": "I2 VIOLATION: Phantom completion detected. 'All edge cases handled, all tests passing.' claims work is done without artifact evidence."
+    },
+    {
+      "invariant": "I2",
+      "severity": "ERROR",
+      "message": "I2 VIOLATION: Phantom completion detected. 'md` - Design document confirming implementation is complete and production-ready' claims work is done without artifact evidence."
+    },
+    {
+      "invariant": "I2",
+      "severity": "ERROR",
+      "message": "I2 VIOLATION: Phantom completion detected. 'md` - Design document confirming implementation is complete and production-ready' claims work is done without artifact evidence."
+    },
+    {
+      "invariant": "I2",
+      "severity": "ERROR",
+      "message": "I2 VIOLATION: Phantom completion detected. 'md` - Design document confirming implementation is complete and production-ready' claims work is done without artifact evidence."
+    },
+    {
+      "invariant": "I4",
+      "severity": "ERROR",
+      "message": "I4 VIOLATION: No traceability found. (required because intent indicates a bug/feature change) MR describes changes but doesn't reference an issue."
+    },
+    {
+      "invariant": "I2",
+      "severity": "ERROR",
+      "message": "I2 VIOLATION: Phantom completion detected. MR claims 'All edge cases handled, all tests passing.' but no test execution artifacts found."
+    },
+    {
+      "invariant": "I2",
+      "severity": "ERROR",
+      "message": "I2 VIOLATION: Phantom completion detected. MR claims 'md` - Design document confirming implementation is complete and production-ready' but no test execution artifacts found."
+    }
+  ]
+}

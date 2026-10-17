@@ -1,0 +1,20 @@
+{
+  "generated_utc": "2026-10-17T01:45:03+00:00",
+  "git_commit": "f7851ec0f134c8a1b9ae63dc1cf1da7efef462ee",
+  "git_dirty": true,
+  "python": "3.13.16",
+  "platform": "Linux-6.18.44-fc-v139-x86_64-with-glibc2.39",
+  "llm_calls": "none \u2014 validator and drift detector run in regex mode (no ANTHROPIC_API_KEY)",
+  "randomness": "none \u2014 ablation is deterministic (verified: two runs identical except latency)",
+  "files": {
+    "results/ablation_results.json": "e941a3980623f6fbafd5692e757541d2a28cda6fc9e5ff52532a71e0f18f7459",
+    "results/ablation_report.md": "7006e2d56ade0aef0b68838a056557519bedd9a6789f25a01e4c9f9d45845ad0",
+    "results/ablation_per_case.json": "4b1be9458eaa9fa2552ae4f93aae048dd53b619fb1df2ea63d1efeb74fd453e0",
+    "results/junit.xml": "9dba8ea0667dd916a653b5be32f984e0e12e341cdf494e0c00f9c0cb17f1dac3",
+    "results/coverage.xml": "7940d067fa5d8cd0cc6903ec05ec407d2756ac63f0ca670ed725fd9fb7e6b5c7",
+    "demo/mr9/mr9.json": "b6225d22195f4d4eafc9a740727f05075b52514b7ff060a29873eb159a96e9c7",
+    "demo/mr9/verdict.txt": "8e09f458f1bd7f4763fd210b9ca3f6ef3fbd5031b39d1099582ae42d1df83bc4",
+    "demo/mr9/verdict.json": "8e09f458f1bd7f4763fd210b9ca3f6ef3fbd5031b39d1099582ae42d1df83bc4",
+    "requirements-lock.txt": "339f3613106f200b2a85001208765a6b40743210f944d3e97b3ba2205b35c71c"
+  }
+}

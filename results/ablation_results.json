@@ -1,0 +1,104 @@
+{
+  "metrics": [
+    {
+      "variant": "proactive-full",
+      "accuracy": 0.8917,
+      "precision": 0.9592,
+      "recall": 0.8103,
+      "f1_score": 0.8785,
+      "false_positive_rate": 0.0323,
+      "avg_latency_ms": 6.81,
+      "tp": 47,
+      "tn": 60,
+      "fp": 2,
+      "fn": 11
+    },
+    {
+      "variant": "proactive-lite",
+      "accuracy": 0.8833,
+      "precision": 0.9583,
+      "recall": 0.7931,
+      "f1_score": 0.8679,
+      "false_positive_rate": 0.0323,
+      "avg_latency_ms": 0.13,
+      "tp": 46,
+      "tn": 60,
+      "fp": 2,
+      "fn": 12
+    },
+    {
+      "variant": "proactive-strict",
+      "accuracy": 0.8917,
+      "precision": 0.9592,
+      "recall": 0.8103,
+      "f1_score": 0.8785,
+      "false_positive_rate": 0.0323,
+      "avg_latency_ms": 0.14,
+      "tp": 47,
+      "tn": 60,
+      "fp": 2,
+      "fn": 11
+    },
+    {
+      "variant": "baseline",
+      "accuracy": 0.5167,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.0,
+      "avg_latency_ms": 0.0,
+      "tp": 0,
+      "tn": 62,
+      "fp": 0,
+      "fn": 58
+    }
+  ],
+  "comparison": {
+    "best_accuracy": {
+      "variant": "proactive-full",
+      "value": 0.8917
+    },
+    "best_precision": {
+      "variant": "proactive-full",
+      "value": 0.9592
+    },
+    "best_recall": {
+      "variant": "proactive-full",
+      "value": 0.8103
+    },
+    "best_f1": {
+      "variant": "proactive-full",
+      "value": 0.8785
+    },
+    "lowest_fpr": {
+      "variant": "baseline",
+      "value": 0.0
+    },
+    "fastest": {
+      "variant": "baseline",
+      "value": 0.0
+    },
+    "ranking": [
+      {
+        "variant": "proactive-full",
+        "f1": 0.8785,
+        "accuracy": 0.8917
+      },
+      {
+        "variant": "proactive-strict",
+        "f1": 0.8785,
+        "accuracy": 0.8917
+      },
+      {
+        "variant": "proactive-lite",
+        "f1": 0.8679,
+        "accuracy": 0.8833
+      },
+      {
+        "variant": "baseline",
+        "f1": 0.0,
+        "accuracy": 0.5167
+      }
+    ]
+  }
+}
