@@ -5,7 +5,7 @@
 **Version:** 4.1.1  
 **Language:** Python  
 **License:** MIT  
-**Status:** Production-ready within defined hackathon scope
+**Status:** Research prototype (GitLab AI Hackathon, February 2026); the verified results below rerun with `make reproduce`
 
 ---
 
